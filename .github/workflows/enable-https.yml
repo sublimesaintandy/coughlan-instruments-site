@@ -1,0 +1,39 @@
+name: Enable COUGHLAN Pages HTTPS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/enable-https.yml'
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  enable-https:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable HTTPS enforcement for GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          status="$(${RUNNER_TOOL_CACHE:+:} curl --silent --show-error --location \
+            --request PUT \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --output "${response_file}" \
+            --write-out '%{http_code}' \
+            "https://api.github.com/repos/${REPOSITORY}/pages" \
+            --data '{"https_enforced":true}')"
+          cat "${response_file}"
+          echo
+          echo "GitHub API status: ${status}"
+          if [[ "${status}" != "204" && "${status}" != "200" ]]; then
+            exit 1
+          fi
