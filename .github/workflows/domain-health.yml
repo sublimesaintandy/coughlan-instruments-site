@@ -1,0 +1,114 @@
+name: COUGHLAN domain health check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/domain-health.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public DNS, HTTP, HTTPS and certificate
+        shell: bash
+        run: |
+          set -u
+          python3 - <<'PY'
+          import json
+          import socket
+          import ssl
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          DOMAIN = "coughlaninstruments.com"
+          WWW = f"www.{DOMAIN}"
+          VERIFY = f"_github-pages-challenge-sublimesaintandy.{DOMAIN}"
+          expected = {
+              "A": {
+                  "185.199.108.153",
+                  "185.199.109.153",
+                  "185.199.110.153",
+                  "185.199.111.153",
+              },
+              "AAAA": {
+                  "2606:50c0:8000::153",
+                  "2606:50c0:8001::153",
+                  "2606:50c0:8002::153",
+                  "2606:50c0:8003::153",
+              },
+              "CNAME": {"sublimesaintandy.github.io."},
+              "VERIFY_TXT": {"947359b6a05cbf42c789522d522f4d"},
+          }
+
+          def doh(name: str, rtype: str) -> list[str]:
+              query = urllib.parse.urlencode({"name": name, "type": rtype})
+              request = urllib.request.Request(
+                  f"https://dns.google/resolve?{query}",
+                  headers={"User-Agent": "COUGHLAN-domain-health/1.0"},
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  payload = json.load(response)
+              return [entry["data"] for entry in payload.get("Answer", [])]
+
+          def report_dns(label: str, name: str, rtype: str, expected_values=None):
+              try:
+                  values = doh(name, rtype)
+                  print(f"{label} ({name} {rtype}):")
+                  if values:
+                      for value in values:
+                          print(f"  {value}")
+                  else:
+                      print("  <no answer>")
+                  if expected_values is not None:
+                      normalised = {value.strip('"').lower() for value in values}
+                      wanted = {value.lower() for value in expected_values}
+                      print(f"  Expected set present: {wanted.issubset(normalised)}")
+              except Exception as exc:
+                  print(f"{label}: ERROR: {exc}")
+
+          print("=== DNS ===")
+          report_dns("Apex IPv4", DOMAIN, "A", expected["A"])
+          report_dns("Apex IPv6", DOMAIN, "AAAA", expected["AAAA"])
+          report_dns("www alias", WWW, "CNAME", expected["CNAME"])
+          report_dns("GitHub verification", VERIFY, "TXT", expected["VERIFY_TXT"])
+          report_dns("Mail exchangers", DOMAIN, "MX")
+          report_dns("Apex TXT/SPF", DOMAIN, "TXT")
+
+          print("\n=== HTTP/HTTPS ===")
+          for url in [
+              f"http://{DOMAIN}/",
+              f"https://{DOMAIN}/",
+              f"http://{WWW}/",
+              f"https://{WWW}/",
+          ]:
+              request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "COUGHLAN-domain-health/1.0"})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      print(f"{url} -> {response.status} {response.geturl()}")
+              except urllib.error.HTTPError as exc:
+                  print(f"{url} -> HTTP {exc.code} {exc.geturl()}")
+              except Exception as exc:
+                  print(f"{url} -> ERROR: {exc}")
+
+          print("\n=== TLS CERTIFICATE ===")
+          try:
+              context = ssl.create_default_context()
+              with socket.create_connection((DOMAIN, 443), timeout=20) as sock:
+                  with context.wrap_socket(sock, server_hostname=DOMAIN) as tls:
+                      cert = tls.getpeercert()
+              subject = dict(item[0] for item in cert.get("subject", []))
+              issuer = dict(item[0] for item in cert.get("issuer", []))
+              print(f"Subject CN: {subject.get('commonName')}")
+              print(f"Issuer CN: {issuer.get('commonName')}")
+              print(f"Valid from: {cert.get('notBefore')}")
+              print(f"Valid until: {cert.get('notAfter')}")
+              print(f"SANs: {cert.get('subjectAltName')}")
+          except Exception as exc:
+              print(f"TLS certificate not ready or invalid: {exc}")
+          PY
