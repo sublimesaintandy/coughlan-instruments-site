@@ -1,0 +1,13 @@
+# COUGHLAN holding page
+
+A dependency-free static holding page for `coughlaninstruments.com`.
+
+## Brand fidelity
+
+`assets/coughlan-primary-lockup-exact.png` is a byte-for-byte copy of the approved COUGHLAN exact pixel master. Do not edit, redraw, recolour, re-typeset or replace it. Derived favicon and social assets are labelled separately.
+
+## Recommended deployment
+
+Publish the contents of this folder from the root of a GitHub repository using GitHub Pages. The included `CNAME` file is already set to `coughlaninstruments.com`.
+
+The site uses no analytics, cookies, external fonts, JavaScript libraries or third-party assets.

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>COUGHLAN — Electronic Instruments</title>
+  <meta name="description" content="Coughlan Electronic Instruments. Creator of Radial Field, an orbital harmonic synthesiser. Coming soon.">
+  <link rel="canonical" href="https://coughlaninstruments.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="COUGHLAN Electronic Instruments">
+  <meta property="og:title" content="COUGHLAN — Electronic Instruments">
+  <meta property="og:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
+  <meta property="og:url" content="https://coughlaninstruments.com/">
+  <meta property="og:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="COUGHLAN — Electronic Instruments">
+  <meta name="twitter:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
+  <meta name="twitter:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
+  <style>
+    :root {
+      --bg: #000;
+      --text: #f7f7f8;
+      --muted: rgba(237, 240, 247, .62);
+      --line: rgba(255, 255, 255, .16);
+      --blue: rgba(82, 126, 255, .16);
+      --violet: rgba(135, 72, 255, .11);
+      --amber: rgba(255, 127, 48, .10);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 46% 34% at 50% 37%, var(--blue), transparent 68%),
+        radial-gradient(ellipse 28% 20% at 43% 45%, var(--amber), transparent 74%),
+        radial-gradient(ellipse 31% 25% at 57% 45%, var(--violet), transparent 73%),
+        #000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 43%, transparent 42%, rgba(0,0,0,.58) 100%);
+    }
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: clamp(26px, 4vw, 58px) clamp(20px, 5vw, 76px) clamp(18px, 3vw, 34px);
+    }
+    main {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3vh 0 5vh;
+    }
+    .brand {
+      width: min(920px, 92vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 30px rgba(100, 118, 255, .12));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .divider {
+      width: min(640px, 74vw);
+      height: 1px;
+      margin: clamp(27px, 5vh, 56px) auto clamp(23px, 4vh, 42px);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 20%, rgba(255,255,255,.22) 80%, transparent);
+    }
+    .kicker {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: clamp(.58rem, .5rem + .26vw, .76rem);
+      font-weight: 500;
+      letter-spacing: .48em;
+      text-transform: uppercase;
+      padding-left: .48em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 1.25rem + 4.3vw, 5.15rem);
+      line-height: .98;
+      font-weight: 300;
+      letter-spacing: .24em;
+      padding-left: .24em;
+      text-transform: uppercase;
+      text-shadow: 0 0 35px rgba(120, 132, 255, .10);
+    }
+    .descriptor {
+      margin: 18px 0 0;
+      color: rgba(246,248,255,.68);
+      font-size: clamp(.62rem, .54rem + .29vw, .86rem);
+      font-weight: 400;
+      letter-spacing: .35em;
+      line-height: 1.8;
+      text-transform: uppercase;
+      padding-left: .35em;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(36px, 6vh, 66px);
+      color: rgba(247,248,255,.72);
+      font-size: .69rem;
+      font-weight: 500;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      padding-left: .34em;
+    }
+    .status::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f8f9ff;
+      box-shadow: -9px 0 17px rgba(255,123,62,.72), 9px 0 17px rgba(78,123,255,.86), 0 0 14px rgba(255,255,255,.72);
+    }
+    footer {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: rgba(241,244,252,.40);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 18px;
+    }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: rgba(255,255,255,.76); }
+    @media (max-width: 640px) {
+      .shell { padding-inline: 17px; }
+      main { padding-top: 1vh; }
+      .brand { width: min(680px, 108vw); max-width: none; }
+      .divider { width: 76vw; }
+      h1 { letter-spacing: .16em; padding-left: .16em; }
+      .descriptor { letter-spacing: .23em; padding-left: .23em; }
+      footer { flex-direction: column; text-align: center; gap: 5px; }
+    }
+    @media (max-height: 680px) and (min-width: 641px) {
+      .brand { width: min(700px, 70vw); }
+      .divider { margin-block: 20px 18px; }
+      .status { margin-top: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Coughlan Electronic Instruments",
+    "alternateName": "COUGHLAN",
+    "url": "https://coughlaninstruments.com/",
+    "logo": "https://coughlaninstruments.com/assets/coughlan-primary-lockup-black-preview.png"
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <main>
+      <img class="brand" src="/assets/coughlan-primary-lockup-exact.png" width="1256" height="495" alt="COUGHLAN Electronic Instruments">
+      <div class="divider" aria-hidden="true"></div>
+      <p class="kicker">First instrument</p>
+      <h1>Radial Field</h1>
+      <p class="descriptor">Orbital Harmonic Synthesiser</p>
+      <p class="status">Coming soon</p>
+    </main>
+    <footer>
+      <span>© 2026 Coughlan Electronic Instruments</span>
+      <a href="https://coughlaninstruments.com/" aria-label="Coughlan Instruments home">coughlaninstruments.com</a>
+    </footer>
+  </div>
+</body>
+</html>
