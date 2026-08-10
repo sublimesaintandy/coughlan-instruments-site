@@ -22,11 +22,11 @@ jobs:
         run: |
           set -euo pipefail
           response_file="$(mktemp)"
-          status="$(${RUNNER_TOOL_CACHE:+:} curl --silent --show-error --location \
+          status="$(curl --silent --show-error --location \
             --request PUT \
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer ${GH_TOKEN}" \
-            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "X-GitHub-Api-Version: 2026-03-10" \
             --output "${response_file}" \
             --write-out '%{http_code}' \
             "https://api.github.com/repos/${REPOSITORY}/pages" \
