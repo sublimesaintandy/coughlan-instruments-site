@@ -1,0 +1,53 @@
+name: Verify COUGHLAN domain
+
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-domain.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public DNS, redirects, HTTPS and page content
+        shell: bash
+        run: |
+          set +e
+          echo "UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"
+          echo
+          echo '=== A records ==='
+          dig +short coughlaninstruments.com A
+          echo
+          echo '=== AAAA records ==='
+          dig +short coughlaninstruments.com AAAA
+          echo
+          echo '=== www CNAME ==='
+          dig +short www.coughlaninstruments.com CNAME
+          echo
+          echo '=== GitHub ownership TXT ==='
+          dig +short _github-pages-challenge-sublimesaintandy.coughlaninstruments.com TXT
+          echo
+          echo '=== MX records ==='
+          dig +short coughlaninstruments.com MX
+          echo
+          echo '=== Root TXT records ==='
+          dig +short coughlaninstruments.com TXT
+          echo
+          echo '=== Apex HTTP response chain ==='
+          curl -sS -I -L --max-time 30 http://coughlaninstruments.com || true
+          echo
+          echo '=== Apex HTTPS response chain ==='
+          curl -sS -I -L --max-time 30 https://coughlaninstruments.com || true
+          echo
+          echo '=== www HTTPS response chain ==='
+          curl -sS -I -L --max-time 30 https://www.coughlaninstruments.com || true
+          echo
+          echo '=== TLS certificate ==='
+          timeout 30 openssl s_client -connect coughlaninstruments.com:443 -servername coughlaninstruments.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
+          echo
+          echo '=== Holding-page content markers ==='
+          curl -sS -L --max-time 30 https://coughlaninstruments.com | grep -Eio 'COUGHLAN|RADIAL FIELD|COMING SOON' | sort -u || true
