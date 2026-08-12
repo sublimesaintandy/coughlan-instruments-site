@@ -3,213 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#05070b">
   <meta name="color-scheme" content="dark">
-  <title>COUGHLAN — Electronic Instruments</title>
-  <meta name="description" content="Coughlan Electronic Instruments. Creator of Radial Field, an orbital harmonic synthesiser. Coming soon.">
+  <title>Radial Field — Coughlan Electronic Instruments</title>
+  <meta name="description" content="Meet Radial Field, an expressive orbital harmonic synthesiser in active development from Coughlan Electronic Instruments. Hear the first sounds and register for launch updates.">
   <link rel="canonical" href="https://coughlaninstruments.com/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/product/radial-field-hero.webp" as="image" type="image/webp" fetchpriority="high">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="COUGHLAN Electronic Instruments">
-  <meta property="og:title" content="COUGHLAN — Electronic Instruments">
-  <meta property="og:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
+  <meta property="og:site_name" content="Coughlan Electronic Instruments">
+  <meta property="og:title" content="Radial Field — Shape sound as one living field">
+  <meta property="og:description" content="See and hear the first instrument from Coughlan Electronic Instruments, now in active development.">
   <meta property="og:url" content="https://coughlaninstruments.com/">
-  <meta property="og:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
+  <meta property="og:image" content="https://coughlaninstruments.com/assets/radial-field-social-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radial Field interface and Coughlan Electronic Instruments identity">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="COUGHLAN — Electronic Instruments">
-  <meta name="twitter:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
-  <meta name="twitter:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
-  <style>
-    :root {
-      --bg: #000;
-      --text: #f7f7f8;
-      --muted: rgba(237, 240, 247, .62);
-      --line: rgba(255, 255, 255, .16);
-      --blue: rgba(82, 126, 255, .16);
-      --violet: rgba(135, 72, 255, .11);
-      --amber: rgba(255, 127, 48, .10);
-    }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse 46% 34% at 50% 37%, var(--blue), transparent 68%),
-        radial-gradient(ellipse 28% 20% at 43% 45%, var(--amber), transparent 74%),
-        radial-gradient(ellipse 31% 25% at 57% 45%, var(--violet), transparent 73%),
-        #000;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .18;
-      background-image:
-        linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 43%, transparent 42%, rgba(0,0,0,.58) 100%);
-    }
-    .shell {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      padding: clamp(26px, 4vw, 58px) clamp(20px, 5vw, 76px) clamp(18px, 3vw, 34px);
-    }
-    main {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 3vh 0 5vh;
-    }
-    .brand {
-      width: min(920px, 92vw);
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 0 30px rgba(100, 118, 255, .12));
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .divider {
-      width: min(640px, 74vw);
-      height: 1px;
-      margin: clamp(27px, 5vh, 56px) auto clamp(23px, 4vh, 42px);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 20%, rgba(255,255,255,.22) 80%, transparent);
-    }
-    .kicker {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: clamp(.58rem, .5rem + .26vw, .76rem);
-      font-weight: 500;
-      letter-spacing: .48em;
-      text-transform: uppercase;
-      padding-left: .48em;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.25rem, 1.25rem + 4.3vw, 5.15rem);
-      line-height: .98;
-      font-weight: 300;
-      letter-spacing: .24em;
-      padding-left: .24em;
-      text-transform: uppercase;
-      text-shadow: 0 0 35px rgba(120, 132, 255, .10);
-    }
-    .descriptor {
-      margin: 18px 0 0;
-      color: rgba(246,248,255,.68);
-      font-size: clamp(.62rem, .54rem + .29vw, .86rem);
-      font-weight: 400;
-      letter-spacing: .35em;
-      line-height: 1.8;
-      text-transform: uppercase;
-      padding-left: .35em;
-    }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: clamp(36px, 6vh, 66px);
-      color: rgba(247,248,255,.72);
-      font-size: .69rem;
-      font-weight: 500;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-      padding-left: .34em;
-    }
-    .status::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #f8f9ff;
-      box-shadow: -9px 0 17px rgba(255,123,62,.72), 9px 0 17px rgba(78,123,255,.86), 0 0 14px rgba(255,255,255,.72);
-    }
-    footer {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      color: rgba(241,244,252,.40);
-      font-size: .62rem;
-      letter-spacing: .18em;
-      line-height: 1.7;
-      text-transform: uppercase;
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding-top: 18px;
-    }
-    footer a { color: inherit; text-decoration: none; }
-    footer a:hover, footer a:focus-visible { color: rgba(255,255,255,.76); }
-    @media (max-width: 640px) {
-      .shell { padding-inline: 17px; }
-      main { padding-top: 1vh; }
-      .brand { width: min(680px, 108vw); max-width: none; }
-      .divider { width: 76vw; }
-      h1 { letter-spacing: .16em; padding-left: .16em; }
-      .descriptor { letter-spacing: .23em; padding-left: .23em; }
-      footer { flex-direction: column; text-align: center; gap: 5px; }
-    }
-    @media (max-height: 680px) and (min-width: 641px) {
-      .brand { width: min(700px, 70vw); }
-      .divider { margin-block: 20px 18px; }
-      .status { margin-top: 26px; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-  </style>
+  <meta name="twitter:title" content="Radial Field — Shape sound as one living field">
+  <meta name="twitter:description" content="Hear the first development transmissions from Coughlan Electronic Instruments.">
+  <meta name="twitter:image" content="https://coughlaninstruments.com/assets/radial-field-social-card.jpg">
+  <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Coughlan Electronic Instruments",
-    "alternateName": "COUGHLAN",
-    "url": "https://coughlaninstruments.com/",
-    "logo": "https://coughlaninstruments.com/assets/coughlan-primary-lockup-black-preview.png"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://coughlaninstruments.com/#organization",
+        "name": "Coughlan Electronic Instruments",
+        "alternateName": "COUGHLAN",
+        "url": "https://coughlaninstruments.com/",
+        "logo": "https://coughlaninstruments.com/assets/coughlan-primary-lockup-black-preview.png",
+        "email": "hello@coughlaninstruments.com",
+        "founder": { "@type": "Person", "name": "Andrew Coughlan" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://coughlaninstruments.com/#website",
+        "url": "https://coughlaninstruments.com/",
+        "name": "Coughlan Electronic Instruments",
+        "publisher": { "@id": "https://coughlaninstruments.com/#organization" },
+        "inLanguage": "en"
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <div class="shell">
-    <main>
-      <img class="brand" src="/assets/coughlan-primary-lockup-exact.png" width="1256" height="495" alt="COUGHLAN Electronic Instruments">
-      <div class="divider" aria-hidden="true"></div>
-      <p class="kicker">First instrument</p>
-      <h1>Radial Field</h1>
-      <p class="descriptor">Orbital Harmonic Synthesiser</p>
-      <p class="status">Coming soon</p>
-    </main>
-    <footer>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner">
+      <a class="brand-link" href="#top" aria-label="Coughlan Electronic Instruments home">
+        <img src="/assets/coughlan-primary-lockup-exact.webp" width="628" height="248" alt="Coughlan Electronic Instruments">
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#listen">Listen</a>
+        <a href="#instrument">Instrument</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#register" data-track="cta_launch_list_header">Launch list</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="ambient-field" aria-hidden="true"></div>
+      <div class="section-shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">First instrument <span aria-hidden="true">·</span> In active development</p>
+          <h1 id="hero-title">Radial Field</h1>
+          <p class="hero-statement">Shape timbre, harmony, movement and space as one living field.</p>
+          <p class="hero-description">An expressive orbital harmonic synthesiser from Coughlan Electronic Instruments.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#listen" data-track="cta_hear_first_sounds">Hear the first sounds</a>
+            <a class="button button-secondary" href="#register" data-track="cta_launch_list_hero">Join the launch list</a>
+          </div>
+          <p class="hero-note"><span class="status-orb" aria-hidden="true"></span> Interface shown from the current verified development build.</p>
+        </div>
+
+        <figure class="hero-visual reveal" data-delay="1">
+          <div class="interface-frame">
+            <div class="frame-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>RADIAL FIELD / DEVELOPMENT BUILD</small>
+            </div>
+            <img src="/assets/product/radial-field-hero.webp" width="2200" height="1417" alt="Radial Field interface showing its central Field display, interconnected sound controls and keyboard" fetchpriority="high">
+          </div>
+          <figcaption>Current approved interface capture <span>0.5A8</span></figcaption>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#listen" aria-label="Continue to the first sounds"><span></span></a>
+    </section>
+
+    <section class="section audio-section" id="listen" aria-labelledby="listen-title">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Development audio <span aria-hidden="true">·</span> No autoplay</p>
+          <h2 id="listen-title">First transmissions from the Field</h2>
+          <p>Hear selected sounds from the instrument while it remains in active development. Final voicing, presets and behaviour may evolve before release.</p>
+        </div>
+
+        <div class="audio-grid">
+          <article class="audio-card reveal" data-audio-card data-track-name="Classic Field transmission">
+            <div class="audio-card-top">
+              <span class="development-label">Development preview</span>
+              <span class="audio-duration">00:30</span>
+            </div>
+            <h3>Classic Field transmission</h3>
+            <p>Warm, playable tones moving from Magnetic Bloom through Quiet Singularity and Glass Organism.</p>
+            <audio class="audio-element" preload="metadata" controls src="/assets/audio/classic-field-transmission.mp3">Your browser does not support audio playback.</audio>
+            <div class="audio-controls" aria-label="Classic Field transmission controls">
+              <button class="audio-play" type="button" aria-label="Play Classic Field transmission"><span class="play-symbol" aria-hidden="true">▶</span></button>
+              <div class="audio-timeline">
+                <label class="sr-only" for="classic-progress">Classic Field playback position</label>
+                <input id="classic-progress" class="audio-progress" type="range" min="0" max="1000" value="0" step="1">
+                <output class="audio-time" aria-live="off">00:00 / 00:30</output>
+              </div>
+              <button class="audio-restart" type="button" aria-label="Restart Classic Field transmission">↺</button>
+            </div>
+          </article>
+
+          <article class="audio-card reveal" data-audio-card data-track-name="Harmonic Field transmission" data-delay="1">
+            <div class="audio-card-top">
+              <span class="development-label">Development preview</span>
+              <span class="audio-duration">00:30</span>
+            </div>
+            <h3>Harmonic Field transmission</h3>
+            <p>Evolving Lydian, pentatonic and choral structures shaped through the Harmonic Field.</p>
+            <audio class="audio-element" preload="metadata" controls src="/assets/audio/harmonic-field-transmission.mp3">Your browser does not support audio playback.</audio>
+            <div class="audio-controls" aria-label="Harmonic Field transmission controls">
+              <button class="audio-play" type="button" aria-label="Play Harmonic Field transmission"><span class="play-symbol" aria-hidden="true">▶</span></button>
+              <div class="audio-timeline">
+                <label class="sr-only" for="harmonic-progress">Harmonic Field playback position</label>
+                <input id="harmonic-progress" class="audio-progress" type="range" min="0" max="1000" value="0" step="1">
+                <output class="audio-time" aria-live="off">00:00 / 00:30</output>
+              </div>
+              <button class="audio-restart" type="button" aria-label="Restart Harmonic Field transmission">↺</button>
+            </div>
+          </article>
+
+          <article class="audio-card reveal" data-audio-card data-track-name="Orbit motion transmission" data-delay="2">
+            <div class="audio-card-top">
+              <span class="development-label">Development preview</span>
+              <span class="audio-duration">00:24</span>
+            </div>
+            <h3>Orbit motion transmission</h3>
+            <p>Chord, note and Field Vector sequences tracing circular movement through the instrument.</p>
+            <audio class="audio-element" preload="metadata" controls src="/assets/audio/orbit-motion-transmission.mp3">Your browser does not support audio playback.</audio>
+            <div class="audio-controls" aria-label="Orbit motion transmission controls">
+              <button class="audio-play" type="button" aria-label="Play Orbit motion transmission"><span class="play-symbol" aria-hidden="true">▶</span></button>
+              <div class="audio-timeline">
+                <label class="sr-only" for="orbit-progress">Orbit transmission playback position</label>
+                <input id="orbit-progress" class="audio-progress" type="range" min="0" max="1000" value="0" step="1">
+                <output class="audio-time" aria-live="off">00:00 / 00:24</output>
+              </div>
+              <button class="audio-restart" type="button" aria-label="Restart Orbit motion transmission">↺</button>
+            </div>
+          </article>
+
+          <article class="audio-card reveal" data-audio-card data-track-name="Terrain and spatial transmission" data-delay="3">
+            <div class="audio-card-top">
+              <span class="development-label">Development preview</span>
+              <span class="audio-duration">00:30</span>
+            </div>
+            <h3>Terrain &amp; spatial transmission</h3>
+            <p>Textural ridges, crystalline currents and choir-like terrain opening into a wider field.</p>
+            <audio class="audio-element" preload="metadata" controls src="/assets/audio/terrain-spatial-transmission.mp3">Your browser does not support audio playback.</audio>
+            <div class="audio-controls" aria-label="Terrain and spatial transmission controls">
+              <button class="audio-play" type="button" aria-label="Play Terrain and spatial transmission"><span class="play-symbol" aria-hidden="true">▶</span></button>
+              <div class="audio-timeline">
+                <label class="sr-only" for="terrain-progress">Terrain and spatial transmission playback position</label>
+                <input id="terrain-progress" class="audio-progress" type="range" min="0" max="1000" value="0" step="1">
+                <output class="audio-time" aria-live="off">00:00 / 00:30</output>
+              </div>
+              <button class="audio-restart" type="button" aria-label="Restart Terrain and spatial transmission">↺</button>
+            </div>
+          </article>
+        </div>
+        <p class="media-provenance-note reveal">Captured from verified Radial Field development render banks. Playback is always visitor-initiated.</p>
+      </div>
+    </section>
+
+    <section class="section difference-section" id="instrument" aria-labelledby="instrument-title">
+      <div class="section-shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">One instrument <span aria-hidden="true">·</span> Interconnected by design</p>
+          <h2 id="instrument-title">A different way into sound</h2>
+        </div>
+
+        <div class="difference-list">
+          <article class="difference-row reveal">
+            <div class="difference-index" aria-hidden="true">01</div>
+            <div class="difference-copy">
+              <h3>Sound as a field</h3>
+              <p>Shape tone through interconnected Field, Harmony, Terrain, Amp and Spatial dimensions rather than navigating a collection of disconnected technical modules.</p>
+            </div>
+            <figure class="difference-image field-image">
+              <img src="/assets/product/field-display-closeup.webp" width="1200" height="810" loading="lazy" alt="Close view of Radial Field's central Field display and radial sound controls">
+            </figure>
+          </article>
+
+          <article class="difference-row reverse reveal">
+            <div class="difference-index" aria-hidden="true">02</div>
+            <div class="difference-copy">
+              <h3>Motion that plays</h3>
+              <p>Orbit brings notes, chords, modulation and field movement into a circular performance sequencer designed as part of the instrument itself.</p>
+            </div>
+            <figure class="difference-image orbit-image">
+              <img src="/assets/product/orbit-closeup.webp" width="1400" height="506" loading="lazy" alt="Close view of Radial Field's Orbit performance sequencer controls">
+            </figure>
+          </article>
+
+          <article class="difference-row reveal">
+            <div class="difference-index" aria-hidden="true">03</div>
+            <div class="difference-copy">
+              <h3>Visual feedback with purpose</h3>
+              <p>Radial Field’s central display responds to sound, control movement and modulation. Its graphics are part of the playing experience—not decoration placed over a conventional synthesiser.</p>
+            </div>
+            <figure class="difference-image spatial-image">
+              <img src="/assets/product/spatial-closeup.webp" width="1400" height="854" loading="lazy" alt="Close view of the Spatial Field display and spatial controls in Radial Field">
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes-section" id="development" aria-labelledby="development-title">
+      <div class="section-shell">
+        <div class="notes-heading reveal">
+          <div>
+            <p class="eyebrow">Development notes</p>
+            <h2 id="development-title">Work from the Field</h2>
+          </div>
+          <p>Last development update<br><time datetime="2026-08-10">10 August 2026</time></p>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card reveal">
+            <time datetime="2026-08-10">10 August 2026</time>
+            <h3>Interface refinement</h3>
+            <p>The compact Coughlan maker identity, parameter response glyphs and permanent output monitoring have completed their latest verified integration pass.</p>
+          </article>
+          <article class="note-card reveal" data-delay="1">
+            <time datetime="2026-08-10">10 August 2026</time>
+            <h3>Sound library expansion</h3>
+            <p>The verified development render banks now span playable Classic Field sounds, evolving harmonic and terrain structures, and Orbit-led motion.</p>
+          </article>
+          <article class="note-card reveal" data-delay="2">
+            <span class="note-status">In development</span>
+            <h3>Connected inspiration</h3>
+            <p>We are exploring an optional online creative connection for generating and developing musical starting points. It is not part of the public product promise yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="section-shell about-grid">
+        <div class="about-mark reveal" aria-hidden="true">
+          <img src="/assets/product/radial-field-icon-512.png" width="512" height="512" loading="lazy" alt="">
+          <span class="orbit-ring ring-one"></span>
+          <span class="orbit-ring ring-two"></span>
+        </div>
+        <div class="about-copy reveal" data-delay="1">
+          <p class="eyebrow">Independent instrument studio</p>
+          <h2 id="about-title">About Coughlan Electronic Instruments</h2>
+          <p>Coughlan Electronic Instruments is an independent electronic instrument studio founded by Andrew Coughlan. We create expressive instruments in which sound, movement and visual feedback belong to the same musical system. Radial Field is our first instrument.</p>
+          <a class="text-link" href="mailto:hello@coughlaninstruments.com">hello@coughlaninstruments.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section registration-section" id="register" aria-labelledby="register-title">
+      <div class="registration-orbit" aria-hidden="true"></div>
+      <div class="section-shell registration-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Register your interest</p>
+          <h2 id="register-title">Be there when the Field opens.</h2>
+          <p>Join the Radial Field launch list for selected sound previews, development updates, beta invitations and release news.</p>
+          <ul class="registration-points" aria-label="What launch-list messages may include">
+            <li>Selected development previews</li>
+            <li>Occasional studio updates</li>
+            <li>Beta invitations and release news</li>
+          </ul>
+        </div>
+
+        <form class="launch-form reveal" id="launch-form" novalidate data-endpoint="https://api.coughlaninstruments.com/subscribe" data-delay="1">
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint form-status" placeholder="you@example.com">
+            <p id="email-hint">We will send a confirmation link before adding you to the list.</p>
+          </div>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consent-field" for="marketing-consent" data-consent-version="2026-08-12.v1">
+            <input id="marketing-consent" name="consent" type="checkbox" value="yes" required>
+            <span>I agree to receive occasional Radial Field launch emails from Andrew Coughlan, operating Coughlan Electronic Instruments. I can withdraw my consent and unsubscribe at any time.</span>
+          </label>
+
+          <input type="hidden" name="formStartedAt" id="form-started-at" value="">
+          <input type="hidden" name="source" value="prelaunch_landing_page_v2">
+          <input type="hidden" name="consentVersion" value="2026-08-12.v1">
+          <input type="hidden" name="utm_source" value="">
+          <input type="hidden" name="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" value="">
+          <input type="hidden" name="utm_content" value="">
+          <input type="hidden" name="utm_term" value="">
+
+          <button class="button button-primary form-submit" type="submit">
+            <span class="button-label">Join the launch list</span>
+            <span class="button-loading" aria-hidden="true">Sending…</span>
+          </button>
+          <p class="privacy-line">Occasional messages only. Unsubscribe at any time. Read our <a href="/privacy/">Privacy policy</a>.</p>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main section-shell">
+      <a class="footer-brand" href="#top" aria-label="Back to top">
+        <img src="/assets/coughlan-primary-lockup-exact.webp" width="628" height="248" loading="lazy" alt="Coughlan Electronic Instruments">
+      </a>
+      <div class="footer-contact">
+        <p>Questions, collaborations or press enquiries</p>
+        <a href="mailto:hello@coughlaninstruments.com">hello@coughlaninstruments.com</a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+        <a href="#development">Development notes</a>
+      </nav>
+    </div>
+    <div class="footer-legal section-shell">
       <span>© 2026 Coughlan Electronic Instruments</span>
-      <a href="https://coughlaninstruments.com/" aria-label="Coughlan Instruments home">coughlaninstruments.com</a>
-    </footer>
-  </div>
+      <span>Radial Field is in active development and is not currently available for purchase.</span>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

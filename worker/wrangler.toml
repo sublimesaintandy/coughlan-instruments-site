@@ -1,0 +1,30 @@
+name = "coughlan-launch-list"
+main = "src/index.js"
+compatibility_date = "2026-08-12"
+workers_dev = true
+
+[[ratelimits]]
+name = "SUBSCRIBE_EMAIL_RATE_LIMITER"
+namespace_id = "498391201"
+
+[ratelimits.simple]
+limit = 3
+period = 60
+
+[[ratelimits]]
+name = "SUBSCRIBE_NETWORK_RATE_LIMITER"
+namespace_id = "498391202"
+
+[ratelimits.simple]
+limit = 20
+period = 60
+
+[vars]
+# The consent statement is canonical here and in the Worker environment. The
+# browser submits only this version identifier; it cannot supply the wording
+# stored against a contact.
+CONSENT_VERSION = "2026-08-12.v1"
+CONSENT_TEXT = "I agree to receive occasional Radial Field launch emails from Andrew Coughlan, operating Coughlan Electronic Instruments. I can withdraw my consent and unsubscribe at any time."
+
+# Provider IDs, routes and secrets are intentionally supplied only during the
+# approved deployment setup. No production IDs or credentials are committed.
