@@ -1,0 +1,9 @@
+{
+  "name": "coughlan-instruments-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker/test/*.test.js",
+    "validate": "node scripts/validate-site.mjs"
+  }
+}

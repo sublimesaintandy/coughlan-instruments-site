@@ -1,0 +1,8 @@
+name = "coughlan-launch-list"
+main = "src/index.js"
+compatibility_date = "2026-08-12"
+workers_dev = true
+
+[vars]
+# Non-secret configuration is intentionally supplied during the approved
+# deployment setup. No production IDs or URLs are committed in this review.
