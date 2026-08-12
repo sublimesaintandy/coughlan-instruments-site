@@ -1,42 +1,69 @@
-# Pre-launch landing page v2 — review checkpoint
+# Pre-launch landing page v2 — completed review checkpoint
 
-**Branch:** `work-handoff/prelaunch-landing-page-v2`  
-**Pull request:** draft PR #1  
-**Live baseline / rollback:** `62807005663cc0cd47f906ceea8fefb2122f6733`  
-**Deployment state:** not merged, not deployed
+**Branch:** `work-handoff/prelaunch-landing-page-v2`
+**Pull request:** draft PR #1
+**Live baseline / rollback:** `62807005663cc0cd47f906ceea8fefb2122f6733`
+**Exact review commit:** recorded in the draft PR and final owner handoff after the evidence is committed
+**Deployment state:** not merged, not deployed; no Worker route or DNS record changed
 
-## Completed implementation
+## Completed review candidate
 
-- Recognisable Coughlan dark metallic/orbital identity with the exact approved lockup.
+- Recognisable Coughlan dark metallic/orbital identity with the approved lockup served through a performance-sized derivative of the preserved exact master.
 - Verified Radial Field 0.5A8 interface as the primary hero visual, plus Field, Orbit and Spatial close-ups.
 - Four visitor-initiated audio previews with play/pause, restart, labelled keyboard controls, metadata-only preloading and branded progress feedback.
 - Three concise product-difference sections, factual development notes and approved founder/company copy.
-- Email-only launch registration with explicit unchecked consent, UTM/source capture, honeypot and timing protections, privacy link and clear invalid/loading/success/duplicate/service-error messaging.
-- Server-side Brevo double-opt-in request through a Cloudflare Worker; no secret or provider credential is present in browser code.
-- Privacy, Contact and confirmation pages.
+- Email-only launch registration with explicit unchecked consent, UTM/source capture, honeypot and timing protections, privacy link and clear invalid/loading/success/duplicate/rate/service states.
+- Server-side Brevo double-opt-in request through a Cloudflare Worker. The Worker owns the canonical consent wording and version, rejects stale client versions, pseudonymises rate keys and applies per-address and per-network rate limits before any provider call.
+- Complete Privacy, Contact and confirmation pages. The Privacy notice identifies the controller, legal bases, rights, complaint right, transfer safeguards and retention criteria.
 - Page title, description, canonical, Open Graph/Twitter card metadata, 1200 × 630 social image, favicons, Organization and WebSite structured data.
-- Reduced-motion support, visible focus states, semantic landmarks, labels, alt text, responsive breakpoints and lazy loading for non-critical imagery.
-- Deployment, DNS/sender authentication, media provenance and exact rollback documentation.
+- Reduced-motion support, visible focus states, semantic landmarks, labels, alt text, responsive breakpoints, correct image proportions and lazy loading for non-critical imagery.
+- The review-only video section is removed because no approved current footage was available.
+- Deployment, DNS/sender authentication, controlled confirmation/unsubscribe, media provenance and exact rollback documentation.
 
-## Validation completed
+## Approval media
 
-- Worker unit tests: **7/7 pass**. Covered successful DOI request, invalid input, honeypot/timing rejection, origin policy, oversized body, duplicate/provider failure and incomplete configuration.
-- Site acceptance validator: **pass**. Checked required files, page order, four audio previews, no autoplay attribute, metadata preloading, explicit consent, local asset references, privacy/contact links, structured data, social dimensions, event hooks and client secret boundary.
+| Evidence | Exact size | File |
+| --- | ---: | --- |
+| Desktop full page | 1440 × 6544 | `review/screenshots/final-desktop-1440x900-full.png` |
+| Tablet full page | 834 × 6326 | `review/screenshots/final-tablet-834x1112-full.png` |
+| Mobile full page | 390 × 8631 | `review/screenshots/final-mobile-390x844-full.png` |
+| Social card | 1200 × 630 | `assets/radial-field-social-card.jpg` |
+
+The browser screenshots use CSS-pixel viewports of 1440 × 900, 834 × 1112 and 390 × 844 at device-pixel ratio 1. Every lazy/reveal section was visited before the full-page capture. The final images were inspected from top to bottom; no placeholder video, clipped grid, horizontal overflow, blank reveal section or distorted product image remains.
+
+## Validation and browser results
+
+- Worker unit tests: **10/10 pass**. Coverage includes double opt-in success, validation, honeypot/timing rejection, origin policy, oversized body, duplicate/provider failure, incomplete configuration, canonical consent/version enforcement and both rate-limit paths.
+- Site acceptance validator: **pass**. It includes an explicit assertion that no review-video placeholder remains and that Worker consent/rate controls are present.
 - JavaScript syntax, JSON, TOML and sitemap XML parsing: **pass**.
-- Diff whitespace check and focused credential-pattern scan: **pass**.
-- Audio: all four lossless masters measured **-16.0 LUFS integrated**; true peaks range from **-6.8 to -4.2 dBFS**, with no clipping.
-- Static page weight before user-started audio is approximately **1.0 MB uncompressed**, including the existing 492 KB exact brand lockup; critical interface imagery is 84 KB and non-critical product images are lazy-loaded. Web audio is 576–708 KB per preview and uses metadata-only preload.
-- Social card dimensions verified at **1200 × 630**. Product image and icon dimensions match their markup.
+- Diff whitespace check and focused credential/secret scan: **pass**.
+- Chrome 151.0.7922.108: native desktop, DevTools responsive tablet/mobile, keyboard controls and exact-final reduced-motion emulation checked.
+- Safari 26.6 on macOS 26.6.1: native desktop plus Responsive Design Mode at 834 × 1112 and 390 × 844 checked; keyboard focus reached the form consent and controls. Temporary developer-menu visibility was returned to its prior off state.
+- Firefox 153.0.4: interactive desktop, keyboard play/pause and Responsive Design Mode checks completed; the exact-final page was additionally rendered with the official Firefox engine at 1440 × 900, 834 × 1112 and 390 × 844 without accepting the installed browser's onboarding terms.
+- Chrome mobile Lighthouse: **99 Performance, 100 Accessibility, 100 Best Practices, 100 SEO**. Metrics: FCP 0.9 s, LCP 2.3 s, TBT 0 ms, CLS 0, Speed Index 0.9 s.
+- Audio: all four lossless masters measure **-16.0 LUFS integrated**; true peaks range from **-6.8 to -4.2 dBFS**, with no clipping.
+- Social card dimensions: **1200 × 630**. Product image dimensions and rendered proportions match their markup.
 
-## Blocked before deployment
+## Product-image currency
 
-These items are deliberately separate from completed Checkpoint A work:
+The 0.5A8 image source was compared with the latest approved Radial Field `main` build at `9bafb37` and the `baseline/c2-prelaunch` reference at `7d9a94d`. The visible Field, Orbit, Spatial, editor, theme, preset-browser and output-rail sources shown by the website are unchanged. Newer visible work is confined to the Inspiration session/preview workflow, which this website neither shows nor claims. The 0.5A8 imagery therefore remains visually representative of the latest approved build for all displayed product surfaces.
 
-1. **Local browser evidence:** the Codex in-app browser’s admin safety check was temporarily unavailable and refused the local review URL. Desktop/mobile screenshots, live keyboard-operation confirmation and runtime performance/accessibility scores could not be captured without bypassing that control. They remain required before deployment.
-2. **Product teaser:** no approved current 30–45 second footage was available. The page contains an explicit review-only slot. Replace it with approved media or remove the section before deployment.
-3. **Social card approval:** the 1200 × 630 candidate is derived only from approved Coughlan and 0.5A8 assets, but it still requires owner visual approval.
-4. **Live double opt-in:** the Worker and client states are tested, but no production Brevo list/template, secret, Worker route or DNS change was authorised. Complete the controlled confirmation and unsubscribe test after configuration.
-5. **Sender authentication:** publish the account-generated ownership/DKIM/DMARC records and verify them in Brevo before sending. SPF treatment depends on the actual sending setup and must be reviewed rather than guessed.
-6. **Cross-browser pass:** current Safari, Chrome and Firefox desktop/mobile checks remain required on the exact approved commit.
+## Zero-blocker development and review checklist
 
-No placeholder, Worker, DNS change or static-site revision from this branch has been deployed publicly.
+- [x] Review-only video removed.
+- [x] Desktop, tablet and mobile full-page approval evidence captured from the final page tree.
+- [x] 1200 × 630 social card attached for owner review.
+- [x] Privacy notice completed with factual controller identity, purposes, legal bases, rights, complaint route, transfers and bounded retention criteria.
+- [x] Consent wording/version moved to server-controlled configuration and covered by tests.
+- [x] Per-address and per-network Cloudflare rate protection implemented and covered by tests.
+- [x] Safari, Chrome and Firefox responsive checks completed at the requested sizes.
+- [x] Keyboard and reduced-motion checks completed.
+- [x] 0.5A8 product-image currency confirmed against the latest approved Radial Field build.
+- [x] Brevo, Worker, sender-authentication and DNS preparation documented without repository secrets.
+- [x] Controlled double-opt-in, authentication, rate and unsubscribe procedure prepared with fail-closed release criteria.
+- [x] Rollback target and sequence documented.
+- [x] No production mutation performed.
+
+There are **zero development or review blockers** for owner approval of this exact candidate. Two controlled release gates intentionally remain outside this checkpoint: explicit owner approval naming the exact commit, followed by the prepared live confirmation/unsubscribe test. A failed live identity, consent, authentication, suppression or rate-protection check blocks merge/static publication and triggers Worker-route rollback.
+
+Do not merge draft PR #1, publish the static site or Worker, or change DNS until the owner explicitly approves deployment of the exact final commit recorded in the handoff.

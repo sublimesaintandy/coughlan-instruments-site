@@ -35,6 +35,10 @@ The excerpts were concatenated without overlap, rendered as 48 kHz stereo PCM16 
 | `orbit-motion-transmission-master.wav` | 24 s | -16.0 LUFS | -6.8 dBFS | `2d081f82aa449c7293b97cae4b0df51636bbacdae316a2a6cacdb40e022accd8` |
 | `terrain-spatial-transmission-master.wav` | 30 s | -16.0 LUFS | -5.5 dBFS | `9e482b474d7d13c570e64d9ae5e812718eab8143c87e76d91d4ae3214f32970a` |
 
-## Blocked media
+## Product-image currency check
 
-No approved current 30–45 second product teaser was present. The branch therefore contains an explicitly labelled review-only slot; it is not a video and must be replaced with approved footage or removed before public deployment. Checkpoint A does not depend on this Checkpoint B asset.
+The final review compared the 0.5A8 image source against the latest approved Radial Field `main` build at commit `9bafb37`. Since the `baseline/c2-prelaunch` reference (`7d9a94d`), the product's visible changes are confined to the Inspiration session/preview workflow and its processor support. The website-visible Field, Orbit, Spatial, editor, theme, preset-browser and output-rail sources are unchanged. The site does not show or promote the Inspiration page, so the 0.5A8 Field, Orbit and Spatial imagery remains visually representative of the latest approved build for every product surface shown here.
+
+## Video decision
+
+No approved current 30–45 second product teaser was available. The earlier review-only video slot has therefore been removed completely. Checkpoint A does not depend on this Checkpoint B asset, and no video placeholder or obsolete footage remains in the public page.

@@ -3,18 +3,24 @@ import test from 'node:test';
 import { handleRequest } from '../src/index.js';
 
 const origin = 'https://coughlaninstruments.com';
+const allow = { limit: async () => ({ success: true }) };
 const env = {
   ALLOWED_ORIGINS: `${origin},http://localhost:4173`,
   BREVO_API_KEY: 'test-secret',
   BREVO_LIST_ID: '42',
   BREVO_DOI_TEMPLATE_ID: '84',
-  BREVO_CONFIRMATION_URL: 'https://coughlaninstruments.com/confirmed/'
+  BREVO_CONFIRMATION_URL: 'https://coughlaninstruments.com/confirmed/',
+  CONSENT_TEXT: 'I agree to receive occasional Radial Field launch emails from Andrew Coughlan, operating Coughlan Electronic Instruments. I can withdraw my consent and unsubscribe at any time.',
+  CONSENT_VERSION: '2026-08-12.v1',
+  RATE_LIMIT_SALT: 'test-rate-limit-salt',
+  SUBSCRIBE_EMAIL_RATE_LIMITER: allow,
+  SUBSCRIBE_NETWORK_RATE_LIMITER: allow
 };
 
 const validBody = (overrides = {}) => ({
   email: 'listener@example.com',
   consent: true,
-  consentText: 'I agree to receive launch emails.',
+  consentVersion: '2026-08-12.v1',
   formStartedAt: Date.now() - 4000,
   website: '',
   source: 'prelaunch_landing_page_v2',
@@ -24,7 +30,7 @@ const validBody = (overrides = {}) => ({
 
 const request = (body = validBody(), requestOrigin = origin) => new Request('https://api.coughlaninstruments.com/subscribe', {
   method: 'POST',
-  headers: { Origin: requestOrigin, 'Content-Type': 'application/json' },
+  headers: { Origin: requestOrigin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.42' },
   body: JSON.stringify(body)
 });
 
@@ -44,6 +50,8 @@ test('creates a double-opt-in request without exposing the API key', async () =>
   assert.deepEqual(body.includeListIds, [42]);
   assert.equal(body.templateId, 84);
   assert.equal(body.attributes.UTM_SOURCE, 'studio-test');
+  assert.equal(body.attributes.CONSENT_TEXT, env.CONSENT_TEXT);
+  assert.equal(body.attributes.CONSENT_VERSION, env.CONSENT_VERSION);
 });
 
 test('rejects invalid email and missing consent before contacting Brevo', async () => {
@@ -72,6 +80,16 @@ test('blocks unapproved origins', async () => {
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), null);
 });
 
+test('blocks requests with no browser origin', async () => {
+  const noOriginRequest = new Request('https://api.coughlaninstruments.com/subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.42' },
+    body: JSON.stringify(validBody())
+  });
+  const response = await handleRequest(noOriginRequest, env, async () => new Response('', { status: 201 }));
+  assert.equal(response.status, 403);
+});
+
 test('rejects oversized request bodies even without a content-length header', async () => {
   const oversizedRequest = new Request('https://api.coughlaninstruments.com/subscribe', {
     method: 'POST',
@@ -89,6 +107,28 @@ test('maps duplicate and provider failures to safe client states', async () => {
   assert.deepEqual(await duplicate.json(), { status: 'duplicate' });
   assert.equal(unavailable.status, 503);
   assert.deepEqual(await unavailable.json(), { status: 'service_error' });
+});
+
+test('rejects stale consent versions and ignores browser-supplied wording', async () => {
+  const stale = await handleRequest(request(validBody({ consentVersion: 'old-version' })), env, async () => new Response('', { status: 201 }));
+  assert.equal(stale.status, 400);
+
+  let submittedBody;
+  const accepted = await handleRequest(request(validBody({ consentText: 'browser wording must be ignored' })), env, async (_url, options) => {
+    submittedBody = JSON.parse(options.body);
+    return new Response('', { status: 201 });
+  });
+  assert.equal(accepted.status, 202);
+  assert.equal(submittedBody.attributes.CONSENT_TEXT, env.CONSENT_TEXT);
+});
+
+test('enforces per-email and per-network production rate limits', async () => {
+  const denied = { limit: async () => ({ success: false }) };
+  const limitedEnv = { ...env, SUBSCRIBE_EMAIL_RATE_LIMITER: denied };
+  const response = await handleRequest(request(), limitedEnv, async () => new Response('', { status: 201 }));
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get('Retry-After'), '60');
+  assert.deepEqual(await response.json(), { status: 'rate_limited' });
 });
 
 test('returns service error when configuration is incomplete', async () => {

@@ -9,10 +9,15 @@ Only names are documented here. No secret values, production IDs or account data
 - `BREVO_DOI_TEMPLATE_ID` — double-opt-in confirmation-template ID.
 - `BREVO_CONFIRMATION_URL` — `confirmed/` destination after confirmation.
 - `ALLOWED_ORIGINS` — comma-separated public site origins accepted by the Worker.
+- `CONSENT_TEXT` — canonical consent statement recorded by the Worker.
+- `CONSENT_VERSION` — canonical version accepted by the Worker and displayed by the page.
+- `RATE_LIMIT_SALT` — encrypted high-entropy Worker secret used to pseudonymise rate-limit identifiers.
+- `SUBSCRIBE_EMAIL_RATE_LIMITER` — Cloudflare binding limited to three requests per 60 seconds per pseudonymised address.
+- `SUBSCRIBE_NETWORK_RATE_LIMITER` — Cloudflare binding limited to 20 requests per 60 seconds per pseudonymised network address.
 
 The Brevo confirmation template must use `updates@coughlaninstruments.com` as sender and `hello@coughlaninstruments.com` as reply address. The list and template must exist before a live end-to-end test.
 
-Create the following contact attributes in Brevo before enabling the form: `SIGNUP_SOURCE`, `CONSENT_TEXT`, `CONSENT_TIME`, `UTM_SOURCE`, `UTM_MEDIUM`, `UTM_CAMPAIGN`, `UTM_CONTENT` and `UTM_TERM`. Their values are supplied server-side; none are credentials.
+Create the following contact attributes in Brevo before enabling the form: `SIGNUP_SOURCE`, `CONSENT_TEXT`, `CONSENT_VERSION`, `CONSENT_TIME`, `UTM_SOURCE`, `UTM_MEDIUM`, `UTM_CAMPAIGN`, `UTM_CONTENT` and `UTM_TERM`. Their values are supplied server-side; none are credentials.
 
 ## DNS records and verification
 
@@ -39,4 +44,4 @@ After secrets and non-secret configuration are set in the Worker environment:
 6. Re-submit the same address and confirm the duplicate/pending state remains clear and does not expose provider details.
 7. Use the unsubscribe link in a test launch-list message and confirm the address is suppressed.
 
-This end-to-end test is intentionally blocked at the review checkpoint because no live account credentials or DNS changes were authorised.
+The exact controlled procedure, rate-protection checks and retention preparation are in `END_TO_END_TEST_PLAN.md`. Execution is intentionally held at the review checkpoint because no live account credentials, Worker publication or DNS changes were authorised.

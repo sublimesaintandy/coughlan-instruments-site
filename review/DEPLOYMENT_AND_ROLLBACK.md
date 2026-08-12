@@ -8,13 +8,13 @@ The implementation is isolated on `work-handoff/prelaunch-landing-page-v2` and d
 
 ## Deployment sequence after approval
 
-1. Resolve every item under “Blocked before deployment” in the review checkpoint.
-2. Re-run automated tests, site validation, responsive browser checks and performance/accessibility audits on the exact approved commit.
+1. Obtain explicit deployment approval naming the exact reviewed commit and social card. The review-only video slot has already been removed.
+2. Re-run automated tests, site validation, responsive browser checks and performance/accessibility audits on that exact commit.
 3. Create the Brevo list and double-opt-in template; configure the approved sender and reply address.
-4. Add Worker configuration through the deployment environment and store `BREVO_API_KEY` as an encrypted secret. Never add secret values to files or command history.
-5. Deploy the Worker to the approved API hostname, confirm its TLS certificate and allowed-origin policy, then complete the controlled double-opt-in and unsubscribe test.
-6. Replace or remove the review-only video slot. Confirm the 1200 × 630 social card is approved.
-7. Merge draft PR #1 only after explicit approval, allowing the existing static-site publication route to update the public site.
+4. Add Worker configuration through the deployment environment and store `BREVO_API_KEY` and `RATE_LIMIT_SALT` as encrypted secrets. Never add secret values to files or command history.
+5. Verify both rate-limit bindings, deploy the Worker to the approved API hostname, confirm its TLS certificate and allowed-origin policy, then complete the controlled procedure in `END_TO_END_TEST_PLAN.md`.
+6. Publish and verify only the approved, account-generated sender-authentication and Worker-route DNS records.
+7. Merge draft PR #1 only after the controlled confirmation/unsubscribe test passes and the owner gives any final go-ahead required by the approval.
 8. Smoke-test the public page, all four audio controls, Privacy, Contact, social metadata and registration states without triggering any unrelated campaign.
 
 Cloudflare’s configuration and secret-handling references: [Worker configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).

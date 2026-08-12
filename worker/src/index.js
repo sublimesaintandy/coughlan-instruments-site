@@ -30,6 +30,18 @@ const numberSetting = (value) => {
   return Number.isInteger(result) && result > 0 ? result : null;
 };
 
+const hashIdentifier = async (identifier, salt) => {
+  const bytes = new TextEncoder().encode(`${salt}:${identifier}`);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+};
+
+const rateLimited = (origin, allowedOrigins) => {
+  const response = json(429, { status: 'rate_limited' }, origin, allowedOrigins);
+  response.headers.set('Retry-After', '60');
+  return response;
+};
+
 export async function handleRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const origin = request.headers.get('Origin') || '';
@@ -46,7 +58,7 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   if (url.pathname !== '/subscribe' || request.method !== 'POST') {
     return json(404, { status: 'not_found' }, origin, allowedOrigins);
   }
-  if (origin && !allowedOrigins.includes(origin)) {
+  if (!origin || !allowedOrigins.includes(origin)) {
     return json(403, { status: 'forbidden' }, origin, allowedOrigins);
   }
 
@@ -66,12 +78,14 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   }
 
   const email = clean(input.email, 254).toLowerCase();
-  const consentText = clean(input.consentText, 400);
+  const consentVersion = clean(input.consentVersion, 80);
   const source = clean(input.source, 80);
   const startedAt = Number(input.formStartedAt);
   const elapsed = Date.now() - startedAt;
+  const canonicalConsentText = clean(env.CONSENT_TEXT, 500);
+  const canonicalConsentVersion = clean(env.CONSENT_VERSION, 80);
 
-  if (!EMAIL_PATTERN.test(email) || input.consent !== true || !consentText || !Number.isFinite(startedAt)) {
+  if (!EMAIL_PATTERN.test(email) || input.consent !== true || !Number.isFinite(startedAt)) {
     return json(400, { status: 'invalid' }, origin, allowedOrigins);
   }
 
@@ -84,13 +98,34 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
   const listId = numberSetting(env.BREVO_LIST_ID);
   const templateId = numberSetting(env.BREVO_DOI_TEMPLATE_ID);
   const confirmationUrl = clean(env.BREVO_CONFIRMATION_URL, 500);
-  if (!env.BREVO_API_KEY || !listId || !templateId || !confirmationUrl) {
+  if (
+    !env.BREVO_API_KEY || !listId || !templateId || !confirmationUrl ||
+    !canonicalConsentText || !canonicalConsentVersion || !env.RATE_LIMIT_SALT ||
+    !env.SUBSCRIBE_EMAIL_RATE_LIMITER || !env.SUBSCRIBE_NETWORK_RATE_LIMITER
+  ) {
     return json(503, { status: 'service_error' }, origin, allowedOrigins);
   }
+  if (consentVersion !== canonicalConsentVersion) {
+    return json(400, { status: 'invalid' }, origin, allowedOrigins);
+  }
+
+  const networkIdentifier = clean(request.headers.get('CF-Connecting-IP'), 80);
+  if (!networkIdentifier) return json(503, { status: 'service_error' }, origin, allowedOrigins);
+
+  const [emailKey, networkKey] = await Promise.all([
+    hashIdentifier(email, env.RATE_LIMIT_SALT),
+    hashIdentifier(networkIdentifier, env.RATE_LIMIT_SALT)
+  ]);
+  const [emailLimit, networkLimit] = await Promise.all([
+    env.SUBSCRIBE_EMAIL_RATE_LIMITER.limit({ key: emailKey }),
+    env.SUBSCRIBE_NETWORK_RATE_LIMITER.limit({ key: networkKey })
+  ]);
+  if (!emailLimit.success || !networkLimit.success) return rateLimited(origin, allowedOrigins);
 
   const attributes = {
     SIGNUP_SOURCE: source,
-    CONSENT_TEXT: consentText,
+    CONSENT_TEXT: canonicalConsentText,
+    CONSENT_VERSION: canonicalConsentVersion,
     CONSENT_TIME: new Date().toISOString()
   };
   ATTRIBUTION_FIELDS.forEach((field) => {

@@ -178,7 +178,7 @@
     const payload = {
       email: cleanValue(data.get('email')).toLowerCase(),
       consent: data.get('consent') === 'yes',
-      consentText: cleanValue(consent.nextElementSibling?.textContent),
+      consentVersion: cleanValue(data.get('consentVersion')),
       formStartedAt: Number(data.get('formStartedAt')),
       website: cleanValue(data.get('website')),
       source: cleanValue(data.get('source'))
@@ -209,6 +209,8 @@
       } else if (response.status === 400 || result.status === 'invalid') {
         showStatus('Please check the email address and consent box, then try again.', 'error');
         email.setAttribute('aria-invalid', 'true');
+      } else if (response.status === 429 || result.status === 'rate_limited') {
+        showStatus('Too many registration attempts were received. Please wait a minute before trying again.', 'error');
       } else {
         throw new Error('subscription service unavailable');
       }
