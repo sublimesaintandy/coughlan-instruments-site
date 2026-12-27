@@ -179,11 +179,117 @@ $$('[data-pair]').forEach((btn,i)=>btn.onclick=()=>{
  orb.setAttribute('aria-label','Tap to preview '+p.end+' or hold to control it.');
 });
 
+// iOS can classify synthesised audio as ambient while ordinary media plays.
+// Ask for music playback only on a sound gesture. Never change device volume.
+const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+ (navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||navigator.userAgent));
+let recordedOnly=false,clip=null,clipFrame,pressDelay,awaitTap=false;
+const recordedKeys=new Set();
+function musicSession(){
+ try{
+  const s=navigator.audioSession;
+  if(s&&s.type!=='playback')s.type='playback';
+ }catch{} // Older WebKit or restricted frames may not expose the API.
+}
+function wakeAudio(){
+ musicSession();
+ if(!ctx||ctx.state==='closed'){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  keyOutput=null;
+ }
+ if(ctx.state==='running')return Promise.resolve();
+ return ctx.resume();
+}
+function bounded(work,ms){
+ return new Promise((ok,fail)=>{
+  const timeout=setTimeout(()=>fail(new Error('Audio timed out')),ms);
+  Promise.resolve(work).then(value=>{clearTimeout(timeout);ok(value)},error=>{clearTimeout(timeout);fail(error)});
+ })
+}
+async function readyAudio(){
+ await bounded(wakeAudio(),3500);
+ if(ctx.state&&ctx.state!=='running')throw Error('Audio interrupted')
+}
+function retryGesture(){
+ if(ctx&&ctx.state!=='running'){
+  try{wakeAudio().catch(()=>{})}catch{}
+ }
+}
+function stopRecording(){
+ if(!clip)return;
+ const old=clip;clip=null;
+ if(clipFrame!==undefined)cancelAnimationFrame(clipFrame);
+ clipFrame=undefined;
+ old.onplaying=old.onended=old.onerror=old.onpause=null;
+ old.pause();old.removeAttribute('src');old.load()
+}
+// Use an actual HTML media element, just like the listening room. The visual
+// feedback follows media time so buffering or interruptions cannot run ahead.
+function recording(name,paint,end){
+ stopRecording();musicSession();
+ const el=new Audio();clip=el;el.playsInline=true;
+ function finish(failed){
+  if(el!==clip)return;
+  stopRecording();end(failed)
+ }
+ function tick(){
+  if(clip!==el||el.paused)return;
+  paint(el.currentTime);
+  clipFrame=requestAnimationFrame(tick)
+ }
+ el.onended=()=>finish(false);
+ el.onpause=()=>finish(false);
+ el.onerror=()=>finish(true);
+ el.onplaying=()=>{
+  if(clipFrame!==undefined)cancelAnimationFrame(clipFrame);
+  tick()
+ };
+ el.src=soundURL(name);
+ el.play().catch(()=>finish(true))
+}
+function recordedOrb(){
+ player.pause();stopBlend();
+ holding=true;stopButton.hidden=false;
+ hint.textContent='Opening the sound…';displayMix(0);
+ recording(pair?'orb-drive':'orb-bloom',t=>{
+  const amount=(1-Math.exp(-(Math.min(t,2.4)+.03)/.29))*Math.exp(-Math.max(t-2.4,0)/.15);
+  const title=t<2.4?pairs[pair].end:'Returning to '+pairs[pair].start;
+  if(hint.textContent!==title)hint.textContent=title;
+  displayMix(amount)
+ },failed=>{
+  stopBlend();
+  if(failed)hint.textContent='Couldn’t play. Tap to retry.'
+ })
+}
+function recordedExample(){
+ const m=maps[chosen];
+ demoPlaying=true;
+ demo.querySelector('span').textContent='Stop';
+ demo.querySelector('use').setAttribute('href','#pause');
+ demo.setAttribute('aria-label','Stop example');
+ recording('hear-'+chosen,t=>{
+  let changed=false;
+  for(const [i,delay] of m.example){
+   const on=t>=delay&&t<delay+4.96;
+   if(on!==recordedKeys.has(i)){if(on)recordedKeys.add(i);else recordedKeys.delete(i);changed=true}
+  }
+  if(changed)updateLit()
+ },failed=>{
+  stopExample();
+  if(failed)tip.textContent='Couldn’t play the example. Tap Hear it to retry.'
+ })
+}
+
 // Two aligned engine takes. Start both sources on a single audio clock.
 const orb=$('#hold'), blend=$('#blend'), hint=$('#hint'), stopButton=$('#mixStop');
 let ctx,buffers,session=0,mixer=null,holding=false,autoStop,starting=false;
 let pressedAt=0,tapped=false,activePointer=null;
 const prompt='Tap or hold for sound';
+if(appleTouch){
+ const tips=['Tap for a recording. Hold the centre to open the chord and let go to draw it back in.',
+ 'Tap for a recording. Hold the centre to push the guitar into overdrive. Let go to hear it clean again.'];
+ pairs.forEach((p,i)=>p.caption=tips[i]);$('#gestureCaption').textContent=tips[0]
+}
 function displayMix(v){
  blend.value=Math.round(v*100);
  $('.experiment').style.setProperty('--x',v);
@@ -200,7 +306,8 @@ function move(v,seconds=.045){
  });
 }
 function stopBlend(){
- ++session;clearTimeout(autoStop);
+ ++session;clearTimeout(autoStop);clearTimeout(pressDelay);pressDelay=null;awaitTap=false;
+ if(clip&&!demoPlaying)stopRecording();
  holding=false;starting=false;tapped=false;activePointer=null;
  if(mixer){
    const t=ctx.currentTime;
@@ -219,26 +326,28 @@ function release(){
 function previewTap(){
  if(!holding)return;
  tapped=true;
- if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+ retryGesture();
  if(!mixer)return;
  clearTimeout(autoStop);autoStop=setTimeout(release,2400);
 }
 async function begin(v){
  player.pause(); clearTimeout(autoStop);
+ if(clip&&!demoPlaying)stopRecording();
+ if(mixer&&ctx?.state==='closed'){mixer=null;starting=false}
+ if(mixer||starting)retryGesture();
  displayMix(v);
  if(mixer){move(v,holding ? 0.23:.045);hint.textContent=holding?pairs[pair].end:'Move between the sounds';return}
  if(starting)return;
  starting=true;const token=++session;stopButton.hidden=false;
  hint.textContent='Opening the sound…';
  try{
-  ctx??=new (window.AudioContext||window.webkitAudioContext)();
-  await ctx.resume();
+  await readyAudio();
   if(token!==session)return;
   buffers??=Promise.all(pairs[pair].files.map(async name=>{
    const r=await fetch(soundURL(name)); if(!r.ok)throw Error('audio');
    return ctx.decodeAudioData(await r.arrayBuffer());
   }));
-  const audio=await buffers;
+  const audio=await bounded(buffers,14000);
   if(token!==session)return;
   const volume=ctx.createGain(),now=ctx.currentTime+.03;
   volume.connect(ctx.destination);
@@ -255,28 +364,48 @@ async function begin(v){
  }catch(e){
   if(token!==session)return;
   buffers=null;
-  stopBlend();hint.textContent='Try the listening room below';
+  stopBlend();recordedOnly=true;hint.textContent='Tap to hear the recording';
  }
 }
 function press(){tapped=false;pressedAt=performance.now();holding=true;begin(1)}
+// On Apple touch devices distinguish a tap (media) from a sustained
+// interactive press. Only one route may sound for any single gesture.
 orb.onpointerdown=e=>{
  if(e.button!==0||!e.isPrimary)return;
- activePointer=e.pointerId;orb.setPointerCapture(e.pointerId);press();
+ if(clip||pressDelay)stopBlend();
+ activePointer=e.pointerId;orb.setPointerCapture(e.pointerId);
+ if(appleTouch||recordedOnly){
+  player.pause();awaitTap=false;
+  try{wakeAudio().catch(()=>{})}catch{}
+  pressDelay=setTimeout(()=>{
+   pressDelay=null;
+   if(activePointer===e.pointerId)press()
+  },235)
+ }else press()
 };
 orb.onpointerup=e=>{
  if(e.pointerId!==activePointer)return;
  activePointer=null;
- if(performance.now()-pressedAt<265||starting)previewTap();else release();
+ if(pressDelay!==null&&pressDelay!==undefined){
+  clearTimeout(pressDelay);pressDelay=null;awaitTap=true;return
+ }
+ retryGesture();
+ if(performance.now()-pressedAt<265||starting)previewTap();else release()
 };
 orb.onpointercancel=orb.onlostpointercapture=e=>{
  if(e.pointerId===activePointer){activePointer=null;stopBlend()}
 };
+orb.addEventListener('touchend',()=>{if(awaitTap)recordedOrb();else retryGesture()},{passive:true});
 orb.oncontextmenu=e=>e.preventDefault();
 orb.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)press()}};
 orb.onkeyup=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(starting)previewTap();else release()}};
-orb.onclick=e=>{if(!e.detail&&!holding){press();previewTap()}};
-orb.onblur=()=>{if(holding&&!tapped)release()};
+orb.onclick=e=>{
+ if(awaitTap||(!e.detail&&!holding&&(appleTouch||recordedOnly))){recordedOrb();return}
+ if(!e.detail&&!holding){press();previewTap()}
+};
+orb.onblur=()=>{if(holding&&!tapped&&!clip)release()};
 window.addEventListener('blur',stopBlend);
+blend.addEventListener('touchend',retryGesture,{passive:true});
 blend.oninput=()=>{holding=false;tapped=false;activePointer=null;begin(Number(blend.value)/100)};
 stopButton.onclick=stopBlend;
 function quiet(){player.pause();stopBlend();quietKeys()}
@@ -393,10 +522,12 @@ let generation=0,loadedMap,chosen,keyBuffer,octave=0,letters='',demoPlaying=fals
 const voices=new Map(),notes=[],fingers=new Map(),demoEvents=[];
 const pitch=n=>labels[n%12]+(Math.floor(n/12)-1);
 function updateLit(){
- for(let i=0;i<notes.length;i++)notes[i].classList.toggle('lit',[...voices.values()].some(v=>v.i===i&&v.lit));
+ const lit=new Set(recordedKeys);
+ for(const v of voices.values())if(v.lit)lit.add(v.i);
+ for(let i=0;i<notes.length;i++)notes[i].classList.toggle('lit',lit.has(i));
  for(const b of $$('[data-octave]')){
   const lo=Number(b.dataset.octave)*12;
-  b.classList.toggle('sounding',[...voices.values()].some(v=>v.lit&&v.i>=lo&&v.i<=lo+12))
+  b.classList.toggle('sounding',[...lit].some(i=>i>=lo&&i<=lo+12))
  }
 }
 function lift(id){
@@ -407,6 +538,8 @@ function lift(id){
  updateLit()
 }
 function stopExample(){
+ if(demoPlaying&&clip)stopRecording();
+ if(recordedKeys.size){recordedKeys.clear();updateLit()}
  clearTimeout(demoEnd);demoEvents.splice(0).forEach(clearTimeout);
  demoPlaying=false;
  for(const [id,v] of voices)if(v.example)lift(id);
@@ -431,7 +564,7 @@ function strike(i,id,when,level=1){
  const example=when!==undefined;
  if(!keyDialog.open||chosen!==loadedMap||!keyBuffer||voices.has(id)||notes[i]?.disabled)return;
  if(!example&&demoPlaying)stopExample();
- if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ retryGesture();
  if(voices.size>=8)lift(voices.keys().next().value);
  const node=ctx.createBufferSource(),gain=ctx.createGain(),v={node,gain,i,lit:!example,example};
  voices.set(id,v);node.buffer=keyBuffer;node.connect(gain);gain.connect(keyBus());
@@ -448,9 +581,12 @@ function strike(i,id,when,level=1){
 }
 demo.onclick=()=>{
  if(demoPlaying){stopExample();return}
- if(!keyBuffer||chosen!==loadedMap||demo.disabled)return;
+ if(demo.disabled)return;
  quietKeys();
- if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ if(appleTouch||!keyBuffer||chosen!==loadedMap||!ctx||(ctx.state&&ctx.state!=='running')){
+  retryGesture();recordedExample();return
+ }
+ retryGesture();
  demoPlaying=true;
  const now=ctx.currentTime+.045;
  demo.querySelector('span').textContent='Stop';
@@ -467,6 +603,7 @@ function showRange(){
  const whites=compact?8:15;
  keyboard.setAttribute('aria-label',m.title+' · '+pitch(m.start+low)+' to '+pitch(m.start+high));
  $('#howKeys').textContent=compact?'Tap or slide across the keys. Use Lower and Upper to change octave.':'Press or slide across the keys, or type the letters shown.';
+ if(appleTouch)$('#howKeys').textContent+=' Tap Hear it for a recording.';
  $$('[data-octave]').forEach((b,j)=>{
   b.setAttribute('aria-pressed',String(j===octave));
   b.textContent=(j?'Upper':'Lower')+' · '+pitch(m.start+12*j)+'–'+pitch(m.start+12*j+12);
@@ -516,6 +653,7 @@ window.addEventListener('keydown',e=>{
  e.preventDefault();if(!e.repeat)strike(i,'k'+i)
 });
 window.addEventListener('keyup',e=>{if(e.key.length===1)lift('k'+keyIndex(e))});
+keyboard.addEventListener('touchend',retryGesture,{passive:true});
 window.addEventListener('blur',quietKeys);
 let request;
 async function chooseMap(name){
@@ -526,25 +664,27 @@ async function chooseMap(name){
  letters=maps[name].start%12===5?'ZSXDCFVBHNJMQ2W3E4RT6Y7UI':'ZSXDCVGBHNJMQ2W3ER5T6Y7UI';
  showRange();stopExample();
  $$('[data-map]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.map===name)));
- notes.forEach(k=>k.disabled=true);demo.disabled=true;tip.textContent='Preparing the keys…';
+ notes.forEach(k=>k.disabled=true);demo.disabled=!appleTouch;tip.textContent='Preparing the keys…';
  try{
-  ctx??=new (window.AudioContext||window.webkitAudioContext)();
-  await ctx.resume();
+  await readyAudio();
   if(token!==generation)return;
   if(loadedMap!==name){
    loadedMap=null;keyBuffer=null;
-   const response=await fetch(soundURL(name+'-map'),{signal});
+   const response=await bounded(fetch(soundURL(name+'-map'),{signal}),15000);
    if(!response.ok)throw Error('map');
-   const bytes=await response.arrayBuffer();
+   const bytes=await bounded(response.arrayBuffer(),20000);
    if(token!==generation)return;
-   const buffer=await ctx.decodeAudioData(bytes);
+   const buffer=await bounded(ctx.decodeAudioData(bytes),12000);
    if(token!==generation)return;
    loadedMap=name;keyBuffer=buffer;
   }
   notes.forEach(k=>k.disabled=false);demo.disabled=false;
   tip.textContent=maps[name].tip;
  }catch(err){
-  if(token===generation){keyBuffer=null;loadedMap=null;tip.textContent='Couldn’t open this sound. Choose the patch again to retry.'}
+  if(token===generation){
+   request.abort();keyBuffer=null;loadedMap=null;demo.disabled=false;
+   tip.textContent='Tap Hear it for a recording, or select the patch again to reload the keys.'
+  }
  }
 }
 $$('[data-keys]').forEach(b=>b.onclick=()=>{quiet();keyDialog.showModal();chooseMap(b.dataset.keys)});
