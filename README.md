@@ -10,4 +10,4 @@ A dependency-free static holding page for `coughlaninstruments.com`.
 
 Publish the contents of this folder from the root of a GitHub repository using GitHub Pages. The included `CNAME` file is already set to `coughlaninstruments.com`.
 
-The site uses no analytics, cookies, external fonts, JavaScript libraries or third-party assets.
+The homepage uses local artwork and no third-party scripts or fonts. The poster is a still from Winter Gala. Playback loads YouTube in privacy-enhanced mode only after a visitor chooses to play the concert or the passage at 46:43. Both links also work with JavaScript disabled by opening YouTube directly. The Radial Field image is the unmodified instrument wordmark master, clipped in CSS to exclude its adjacent divider.

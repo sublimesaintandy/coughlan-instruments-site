@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>COUGHLAN — Electronic Instruments</title>
-  <meta name="description" content="Coughlan Electronic Instruments. Creator of Radial Field, an orbital harmonic synthesiser. Coming soon.">
+  <meta name="description" content="Hear Radial Field, our orbital harmonic synthesiser, in Winter Gala, a one-hour orchestral Christmas concert by Quiet Confluence.">
   <link rel="canonical" href="https://coughlaninstruments.com/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -15,14 +15,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="COUGHLAN Electronic Instruments">
   <meta property="og:title" content="COUGHLAN — Electronic Instruments">
-  <meta property="og:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
+  <meta property="og:description" content="Hear Radial Field in Winter Gala, a one-hour orchestral Christmas concert.">
   <meta property="og:url" content="https://coughlaninstruments.com/">
   <meta property="og:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="COUGHLAN — Electronic Instruments">
-  <meta name="twitter:description" content="Radial Field — Orbital Harmonic Synthesiser. Coming soon.">
+  <meta name="twitter:description" content="Hear Radial Field in Winter Gala, a one-hour orchestral Christmas concert.">
   <meta name="twitter:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
   <style>
     :root {
@@ -42,9 +42,9 @@
       margin: 0;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse 46% 34% at 50% 37%, var(--blue), transparent 68%),
-        radial-gradient(ellipse 28% 20% at 43% 45%, var(--amber), transparent 74%),
-        radial-gradient(ellipse 31% 25% at 57% 45%, var(--violet), transparent 73%),
+        radial-gradient(ellipse 46% 34% at 68% 47%, var(--blue), transparent 68%),
+        radial-gradient(ellipse 28% 20% at 18% 44%, var(--amber), transparent 74%),
+        radial-gradient(ellipse 31% 25% at 24% 43%, var(--violet), transparent 73%),
         #000;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -71,119 +71,97 @@
       background: radial-gradient(circle at 50% 43%, transparent 42%, rgba(0,0,0,.58) 100%);
     }
     .shell {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      padding: clamp(26px, 4vw, 58px) clamp(20px, 5vw, 76px) clamp(18px, 3vw, 34px);
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column;
+      width: min(91%, 1440px); margin-inline: auto;
+      padding: clamp(32px, 5vh, 68px) 0 max(22px, env(safe-area-inset-bottom));
     }
     main {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 3vh 0 5vh;
+      display: grid; align-items: center; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+      column-gap: clamp(42px, 6vw, 104px);
+      margin: auto; width: 100%; padding: 28px 0 64px;
     }
-    .brand {
-      width: min(920px, 92vw);
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 0 30px rgba(100, 118, 255, .12));
-      user-select: none;
-      -webkit-user-drag: none;
+    .instrument { text-align: center; position: relative; }
+    .instrument::before {
+      content: ""; pointer-events: none; position: absolute; inset: -32% -12%; z-index: -1;
+      background: radial-gradient(ellipse 55% 52% at 50% 40%, rgba(80, 107, 214, .13), transparent 86%);
     }
+    .brand { display: block; width: 100%; height: auto; user-select: none; }
     .divider {
-      width: min(640px, 74vw);
-      height: 1px;
-      margin: clamp(27px, 5vh, 56px) auto clamp(23px, 4vh, 42px);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 20%, rgba(255,255,255,.22) 80%, transparent);
+      height: 1px; margin: clamp(22px, 3vw, 44px) auto; width: 87%;
+      background: linear-gradient(90deg, transparent, rgba(255,160,103,.42), rgba(235,238,255,.55), rgba(100,158,255,.56), transparent);
     }
-    .kicker {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: clamp(.58rem, .5rem + .26vw, .76rem);
-      font-weight: 500;
-      letter-spacing: .48em;
-      text-transform: uppercase;
-      padding-left: .48em;
+    h1 { width: min(72%, 370px); aspect-ratio: 254/30; overflow: hidden; margin: 0 auto; position: relative; }
+    /* The instrument master includes whitespace and a separate divider to the right of the title. */
+    h1 img { position: absolute; width: 112.992126%; height: 100%; left: -3.543307%; top: 0; }
+    h1 img + img { opacity: .20; }
+    .descriptor, .status, .eyebrow, footer {
+      text-transform: uppercase; font-weight: 500; line-height: 1.6;
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.25rem, 1.25rem + 4.3vw, 5.15rem);
-      line-height: .98;
-      font-weight: 300;
-      letter-spacing: .24em;
-      padding-left: .24em;
-      text-transform: uppercase;
-      text-shadow: 0 0 35px rgba(120, 132, 255, .10);
-    }
-    .descriptor {
-      margin: 18px 0 0;
-      color: rgba(246,248,255,.68);
-      font-size: clamp(.62rem, .54rem + .29vw, .86rem);
-      font-weight: 400;
-      letter-spacing: .35em;
-      line-height: 1.8;
-      text-transform: uppercase;
-      padding-left: .35em;
-    }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: clamp(36px, 6vh, 66px);
-      color: rgba(247,248,255,.72);
-      font-size: .69rem;
-      font-weight: 500;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-      padding-left: .34em;
-    }
+    .descriptor { color: #b6bed0; font-size: clamp(.62rem, .84vw, .81rem); letter-spacing: .24em; margin: .9rem 0 0; }
+    .status { display: inline-flex; gap: 12px; align-items: center; color: #c1c6d1; font-size: .64rem; letter-spacing: .3em; margin: 2rem auto 0; }
     .status::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #f8f9ff;
-      box-shadow: -9px 0 17px rgba(255,123,62,.72), 9px 0 17px rgba(78,123,255,.86), 0 0 14px rgba(255,255,255,.72);
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #f8f9ff;
+      box-shadow: -6px 0 12px #ff8c43, 6px 0 12px #649eff, 0 0 7px #fcfcff;
     }
+    section { min-width: 0; }
+    .eyebrow { color: #abc0e4; font-size: .69rem; letter-spacing: .25em; margin: 0 0 .62rem; }
+    .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    h2 { font-family: Baskerville, Georgia, serif; font-weight: 400; font-size: clamp(2.35rem, 3.55vw, 3.9rem); margin: 0; letter-spacing: -.025em; line-height: 1.04; }
+    .length { margin: 0; font-size: .85rem; color: #bcc6da; line-height: 1.5; }
+    .player {
+      position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 12px; width: 100%;
+      background: #070a0f; box-shadow: 0 0 0 1px #ffffff25, 0 15px 72px #123c782e;
+    }
+    .poster, iframe, .poster img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
+    .poster img { object-fit: cover; }
+    .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#03071066,transparent 36%); }
+    .start {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 1;
+      width: clamp(54px, 5vw, 80px); aspect-ratio: 1; display: grid; place-items: center; color: #fff;
+      border: 1px solid #ffffffbd; border-radius: 50%; background: #050d20a8; backdrop-filter: blur(8px);
+      box-shadow: 0 4px 22px #0005; transition: background .2s, color .2s;
+    }
+    .start svg { width: 35%; margin-left: 6%; fill: currentColor; }
+    .poster:hover .start, .poster:focus-visible .start { color: #030d1a; background: #fff; }
+    .player:focus-within { outline: 3px solid #94c6ff; outline-offset: 4px; }
+    .note { max-width: 63ch; line-height: 1.58; font-size: clamp(.95rem, 1.12vw, 1.07rem); color: #d3dae7; margin: 21px 0 14px; }
+    .actions { display: flex; justify-content: space-between; gap: 12px 20px; font-size: .85rem; flex-wrap: wrap; }
+    a { color: #dce8ff; text-decoration: none; }
+    a:focus-visible { outline: 2px solid #9dbdfd; outline-offset: 4px; }
+    .actions a { display: inline-flex; gap: 8px; align-items: center; min-height: 34px; }
+    .actions a:hover, footer a:hover { color: #ffcc9e; }
+    .actions svg { width: 14px; height: 14px; }
     footer {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      color: rgba(241,244,252,.40);
-      font-size: .62rem;
-      letter-spacing: .18em;
-      line-height: 1.7;
-      text-transform: uppercase;
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.14); padding-top: 16px;
+      display: flex; justify-content: space-between; gap: 12px; color: #949ba9;
+      font-size: .61rem; letter-spacing: .15em;
     }
-    footer a { color: inherit; text-decoration: none; }
-    footer a:hover, footer a:focus-visible { color: rgba(255,255,255,.76); }
-    @media (max-width: 640px) {
-      .shell { padding-inline: 17px; }
-      main { padding-top: 1vh; }
-      .brand { width: min(680px, 108vw); max-width: none; }
-      .divider { width: 76vw; }
-      h1 { letter-spacing: .16em; padding-left: .16em; }
-      .descriptor { letter-spacing: .23em; padding-left: .23em; }
-      footer { flex-direction: column; text-align: center; gap: 5px; }
+    footer a { color: inherit; }
+    @media (max-width: 900px) {
+      .shell { max-width: 700px; padding-top: max(26px, env(safe-area-inset-top)); }
+      main { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 48px); padding: 0 0 38px; }
+      .instrument { width: min(85%, 350px); margin: 0 auto; }
+      .divider { margin: 18px auto; }
+      h1 { width: 69%; }
+      .descriptor { margin-top: 8px; font-size: .59rem; letter-spacing: .2em; }
+      .status { margin-top: 14px; font-size: .57rem; }
+      .eyebrow { font-size: .61rem; margin-bottom: 6px; }
+      .heading { margin-bottom: 14px; }
+      h2 { font-size: clamp(1.95rem, 7vw, 2.45rem); }
+      .note { margin-top: 16px; }
     }
-    @media (max-height: 680px) and (min-width: 641px) {
-      .brand { width: min(700px, 70vw); }
-      .divider { margin-block: 20px 18px; }
-      .status { margin-top: 26px; }
+    @media (max-width: 560px) {
+      .length { font-size: .73rem; }
+      .player { border-radius: 8px; }
+      .note { font-size: .93rem; }
+      .actions { font-size: .8rem; gap: 4px 10px; }
+      .actions a { min-height: 42px; }
+      footer { text-align: center; flex-direction: column; gap: 5px; font-size: .55rem; }
     }
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    @media (max-width: 370px) { .heading { flex-wrap: wrap; gap: 4px 10px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
   <script type="application/ld+json">
   {
@@ -199,17 +177,67 @@
 <body>
   <div class="shell">
     <main>
-      <img class="brand" src="/assets/coughlan-primary-lockup-exact.png" width="1256" height="495" alt="COUGHLAN Electronic Instruments">
-      <div class="divider" aria-hidden="true"></div>
-      <p class="kicker">First instrument</p>
-      <h1>Radial Field</h1>
-      <p class="descriptor">Orbital Harmonic Synthesiser</p>
-      <p class="status">Coming soon</p>
+      <header class="instrument">
+        <img class="brand" src="/assets/coughlan-primary-lockup-exact.png" width="1256" height="495" alt="COUGHLAN Electronic Instruments">
+        <div class="divider" aria-hidden="true"></div>
+        <h1>
+          <img src="/assets/radial-field-wordmark.png" width="287" height="30" alt="Radial Field">
+          <img src="/assets/radial-field-wordmark.png" width="287" height="30" alt="">
+        </h1>
+        <p class="descriptor">Orbital Harmonic Synthesiser</p>
+        <p class="status">Coming soon</p>
+      </header>
+      <section id="winter-gala" aria-labelledby="concert">
+        <p class="eyebrow">Orchestral showcase &nbsp; / &nbsp; 01</p>
+        <div class="heading">
+          <h2 id="concert">Winter Gala</h2>
+          <p class="length">16 pieces &nbsp;·&nbsp; 1 hour</p>
+        </div>
+        <div class="player" id="player">
+          <a class="poster" href="https://www.youtube.com/watch?v=zJt_NqG6ehE" data-start="0" aria-label="Play the full Winter Gala concert on this page with YouTube">
+            <img src="/assets/winter-gala.webp" width="1440" height="810" alt="An Alpine village lit by a Christmas tree beside the river at dusk">
+            <span class="start" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3.2a1.2 1.2 0 0 1 1.8-1l15 8.8a1.2 1.2 0 0 1 0 2l-15 8.8a1.2 1.2 0 0 1-1.8-1z"/></svg></span>
+          </a>
+        </div>
+        <p class="note">Hear Radial Field in sixteen orchestral arrangements of Christmas favourites. In <em>Angels We Have Heard on High</em>, listen for the violins rising above the brass.</p>
+        <div class="actions">
+          <a data-start="2803" href="https://www.youtube.com/watch?v=zJt_NqG6ehE&amp;t=2803s" aria-label="Play the violin passage from 46 minutes 43 seconds">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Hear the violins · 46:43
+          </a>
+          <a href="https://www.youtube.com/watch?v=zJt_NqG6ehE" target="_blank" rel="noopener">Watch on YouTube
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+          </a>
+        </div>
+      </section>
     </main>
     <footer>
       <span>© 2026 Coughlan Electronic Instruments</span>
       <a href="https://coughlaninstruments.com/" aria-label="Coughlan Instruments home">coughlaninstruments.com</a>
     </footer>
   </div>
+  <script>
+    // Wait for a listener to request playback before making any third-party request.
+    const player = document.getElementById('player');
+    const cue = document.querySelector('.actions [data-start]');
+    function playConcert(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const start = Number(event.currentTarget.dataset.start);
+      const frame = document.createElement('iframe');
+      frame.title = 'Winter Gala — Radial Field Orchestral Showcase No. 1 by Quiet Confluence';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = 'https://www.youtube-nocookie.com/embed/zJt_NqG6ehE?autoplay=1&playsinline=1&rel=0&start=' + start;
+      player.replaceChildren(frame);
+      frame.focus({preventScroll: true});
+      if (player.getBoundingClientRect().top < 0) player.scrollIntoView({block: 'center'});
+      cue.dataset.start = start ? '0' : '2803';
+      cue.href = 'https://www.youtube.com/watch?v=zJt_NqG6ehE' + (start ? '' : '&t=2803s');
+      cue.setAttribute('aria-label', start ? 'Play Winter Gala from the beginning' : 'Play the violin passage from 46 minutes 43 seconds');
+      cue.lastChild.textContent = start ? 'Play from the beginning' : 'Hear the violins · 46:43';
+    }
+    for (const link of document.querySelectorAll('[data-start]')) link.addEventListener('click', playConcert);
+  </script>
 </body>
 </html>
