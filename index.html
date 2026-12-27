@@ -194,17 +194,17 @@
           <p class="length">16 pieces &nbsp;·&nbsp; 1 hour</p>
         </div>
         <div class="player" id="player">
-          <a class="poster" href="https://www.youtube.com/watch?v=zJt_NqG6ehE" data-start="0" aria-label="Play the full Winter Gala concert on this page with YouTube">
+          <a class="poster" href="https://www.youtube.com/watch?v=SZnZOH9KpzE" data-start="0" aria-label="Play the full Winter Gala concert on this page with YouTube">
             <img src="/assets/winter-gala.webp" width="1440" height="810" alt="An Alpine village lit by a Christmas tree beside the river at dusk">
             <span class="start" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3.2a1.2 1.2 0 0 1 1.8-1l15 8.8a1.2 1.2 0 0 1 0 2l-15 8.8a1.2 1.2 0 0 1-1.8-1z"/></svg></span>
           </a>
         </div>
         <p class="note">Hear Radial Field in sixteen orchestral arrangements of Christmas favourites. In <em>Angels We Have Heard on High</em>, listen for the violins rising above the brass.</p>
         <div class="actions">
-          <a data-start="2803" href="https://www.youtube.com/watch?v=zJt_NqG6ehE&amp;t=2803s" aria-label="Play the violin passage from 46 minutes 43 seconds">
+          <a data-start="2803" href="https://www.youtube.com/watch?v=SZnZOH9KpzE&amp;t=2803s" aria-label="Play the violin passage from 46 minutes 43 seconds">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Hear the violins · 46:43
           </a>
-          <a href="https://www.youtube.com/watch?v=zJt_NqG6ehE" target="_blank" rel="noopener">Watch on YouTube
+          <a href="https://www.youtube.com/watch?v=SZnZOH9KpzE" target="_blank" rel="noopener">Watch on YouTube
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
           </a>
         </div>
@@ -228,12 +228,12 @@
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = 'https://www.youtube-nocookie.com/embed/zJt_NqG6ehE?autoplay=1&playsinline=1&rel=0&start=' + start;
+      frame.src = 'https://www.youtube-nocookie.com/embed/SZnZOH9KpzE?autoplay=1&playsinline=1&rel=0&start=' + start;
       player.replaceChildren(frame);
       frame.focus({preventScroll: true});
       if (player.getBoundingClientRect().top < 0) player.scrollIntoView({block: 'center'});
       cue.dataset.start = start ? '0' : '2803';
-      cue.href = 'https://www.youtube.com/watch?v=zJt_NqG6ehE' + (start ? '' : '&t=2803s');
+      cue.href = 'https://www.youtube.com/watch?v=SZnZOH9KpzE' + (start ? '' : '&t=2803s');
       cue.setAttribute('aria-label', start ? 'Play Winter Gala from the beginning' : 'Play the violin passage from 46 minutes 43 seconds');
       cue.lastChild.textContent = start ? 'Play from the beginning' : 'Hear the violins · 46:43';
     }
