@@ -1,243 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
-  <title>COUGHLAN — Electronic Instruments</title>
-  <meta name="description" content="Hear Radial Field, our orbital harmonic synthesiser, in Winter Gala, a one-hour orchestral Christmas concert by Quiet Confluence.">
-  <link rel="canonical" href="https://coughlaninstruments.com/">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="COUGHLAN Electronic Instruments">
-  <meta property="og:title" content="COUGHLAN — Electronic Instruments">
-  <meta property="og:description" content="Hear Radial Field in Winter Gala, a one-hour orchestral Christmas concert.">
-  <meta property="og:url" content="https://coughlaninstruments.com/">
-  <meta property="og:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="COUGHLAN — Electronic Instruments">
-  <meta name="twitter:description" content="Hear Radial Field in Winter Gala, a one-hour orchestral Christmas concert.">
-  <meta name="twitter:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
-  <style>
-    :root {
-      --bg: #000;
-      --text: #f7f7f8;
-      --muted: rgba(237, 240, 247, .62);
-      --line: rgba(255, 255, 255, .16);
-      --blue: rgba(82, 126, 255, .16);
-      --violet: rgba(135, 72, 255, .11);
-      --amber: rgba(255, 127, 48, .10);
-    }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      overflow-x: hidden;
-      background:
-        radial-gradient(ellipse 46% 34% at 68% 47%, var(--blue), transparent 68%),
-        radial-gradient(ellipse 28% 20% at 18% 44%, var(--amber), transparent 74%),
-        radial-gradient(ellipse 31% 25% at 24% 43%, var(--violet), transparent 73%),
-        #000;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .18;
-      background-image:
-        linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 43%, transparent 42%, rgba(0,0,0,.58) 100%);
-    }
-    .shell {
-      position: relative; z-index: 1;
-      min-height: 100vh; min-height: 100svh;
-      display: flex; flex-direction: column;
-      width: min(91%, 1440px); margin-inline: auto;
-      padding: clamp(32px, 5vh, 68px) 0 max(22px, env(safe-area-inset-bottom));
-    }
-    main {
-      display: grid; align-items: center; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
-      column-gap: clamp(42px, 6vw, 104px);
-      margin: auto; width: 100%; padding: 28px 0 64px;
-    }
-    .instrument { text-align: center; position: relative; }
-    .instrument::before {
-      content: ""; pointer-events: none; position: absolute; inset: -32% -12%; z-index: -1;
-      background: radial-gradient(ellipse 55% 52% at 50% 40%, rgba(80, 107, 214, .13), transparent 86%);
-    }
-    .brand { display: block; width: 100%; height: auto; user-select: none; }
-    .divider {
-      height: 1px; margin: clamp(22px, 3vw, 44px) auto; width: 87%;
-      background: linear-gradient(90deg, transparent, rgba(255,160,103,.42), rgba(235,238,255,.55), rgba(100,158,255,.56), transparent);
-    }
-    h1 { width: min(72%, 370px); aspect-ratio: 254/30; overflow: hidden; margin: 0 auto; position: relative; }
-    /* The instrument master includes whitespace and a separate divider to the right of the title. */
-    h1 img { position: absolute; width: 112.992126%; height: 100%; left: -3.543307%; top: 0; }
-    h1 img + img { opacity: .20; }
-    .descriptor, .status, .eyebrow, footer {
-      text-transform: uppercase; font-weight: 500; line-height: 1.6;
-    }
-    .descriptor { color: #b6bed0; font-size: clamp(.62rem, .84vw, .81rem); letter-spacing: .24em; margin: .9rem 0 0; }
-    .status { display: inline-flex; gap: 12px; align-items: center; color: #c1c6d1; font-size: .64rem; letter-spacing: .3em; margin: 2rem auto 0; }
-    .status::before {
-      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #f8f9ff;
-      box-shadow: -6px 0 12px #ff8c43, 6px 0 12px #649eff, 0 0 7px #fcfcff;
-    }
-    section { min-width: 0; }
-    .eyebrow { color: #abc0e4; font-size: .69rem; letter-spacing: .25em; margin: 0 0 .62rem; }
-    .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
-    h2 { font-family: Baskerville, Georgia, serif; font-weight: 400; font-size: clamp(2.35rem, 3.55vw, 3.9rem); margin: 0; letter-spacing: -.025em; line-height: 1.04; }
-    .length { margin: 0; font-size: .85rem; color: #bcc6da; line-height: 1.5; }
-    .player {
-      position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 12px; width: 100%;
-      background: #070a0f; box-shadow: 0 0 0 1px #ffffff25, 0 15px 72px #123c782e;
-    }
-    .poster, iframe, .poster img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
-    .poster img { object-fit: cover; }
-    .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#03071066,transparent 36%); }
-    .start {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 1;
-      width: clamp(54px, 5vw, 80px); aspect-ratio: 1; display: grid; place-items: center; color: #fff;
-      border: 1px solid #ffffffbd; border-radius: 50%; background: #050d20a8; backdrop-filter: blur(8px);
-      box-shadow: 0 4px 22px #0005; transition: background .2s, color .2s;
-    }
-    .start svg { width: 35%; margin-left: 6%; fill: currentColor; }
-    .poster:hover .start, .poster:focus-visible .start { color: #030d1a; background: #fff; }
-    .player:focus-within { outline: 3px solid #94c6ff; outline-offset: 4px; }
-    .note { max-width: 63ch; line-height: 1.58; font-size: clamp(.95rem, 1.12vw, 1.07rem); color: #d3dae7; margin: 21px 0 14px; }
-    .actions { display: flex; justify-content: space-between; gap: 12px 20px; font-size: .85rem; flex-wrap: wrap; }
-    a { color: #dce8ff; text-decoration: none; }
-    a:focus-visible { outline: 2px solid #9dbdfd; outline-offset: 4px; }
-    .actions a { display: inline-flex; gap: 8px; align-items: center; min-height: 34px; }
-    .actions a:hover, footer a:hover { color: #ffcc9e; }
-    .actions svg { width: 14px; height: 14px; }
-    footer {
-      border-top: 1px solid rgba(255,255,255,.14); padding-top: 16px;
-      display: flex; justify-content: space-between; gap: 12px; color: #949ba9;
-      font-size: .61rem; letter-spacing: .15em;
-    }
-    footer a { color: inherit; }
-    @media (max-width: 900px) {
-      .shell { max-width: 700px; padding-top: max(26px, env(safe-area-inset-top)); }
-      main { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 48px); padding: 0 0 38px; }
-      .instrument { width: min(85%, 350px); margin: 0 auto; }
-      .divider { margin: 18px auto; }
-      h1 { width: 69%; }
-      .descriptor { margin-top: 8px; font-size: .59rem; letter-spacing: .2em; }
-      .status { margin-top: 14px; font-size: .57rem; }
-      .eyebrow { font-size: .61rem; margin-bottom: 6px; }
-      .heading { margin-bottom: 14px; }
-      h2 { font-size: clamp(1.95rem, 7vw, 2.45rem); }
-      .note { margin-top: 16px; }
-    }
-    @media (max-width: 560px) {
-      .length { font-size: .73rem; }
-      .player { border-radius: 8px; }
-      .note { font-size: .93rem; }
-      .actions { font-size: .8rem; gap: 4px 10px; }
-      .actions a { min-height: 42px; }
-      footer { text-align: center; flex-direction: column; gap: 5px; font-size: .55rem; }
-    }
-    @media (max-width: 370px) { .heading { flex-wrap: wrap; gap: 4px 10px; } }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Coughlan Electronic Instruments",
-    "alternateName": "COUGHLAN",
-    "url": "https://coughlaninstruments.com/",
-    "logo": "https://coughlaninstruments.com/assets/coughlan-primary-lockup-black-preview.png"
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark">
+<title>Radial Field — Coughlan Electronic Instruments</title>
+<meta name="description" content="Hear two sounds move under one hand. Explore Radial Field, an expressive new Mac synthesiser from Coughlan Electronic Instruments, and request a private audition.">
+<link rel="canonical" href="https://coughlaninstruments.com/">
+<link rel="icon" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coughlan Electronic Instruments">
+<meta property="og:title" content="Radial Field — Hold that chord. Now lean into it.">
+<meta property="og:description" content="Watch the instrument, hear seven performances and play four of the sounds yourself. A synthesiser for Mac, in development.">
+<meta property="og:url" content="https://coughlaninstruments.com/">
+<meta property="og:image" content="https://coughlaninstruments.com/assets/coughlan-social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="field.css">
 </head>
-<body>
-  <div class="shell">
-    <main>
-      <header class="instrument">
-        <img class="brand" src="/assets/coughlan-primary-lockup-exact.png" width="1256" height="495" alt="COUGHLAN Electronic Instruments">
-        <div class="divider" aria-hidden="true"></div>
-        <h1>
-          <img src="/assets/radial-field-wordmark.png" width="287" height="30" alt="Radial Field">
-          <img src="/assets/radial-field-wordmark.png" width="287" height="30" alt="">
-        </h1>
-        <p class="descriptor">Orbital Harmonic Synthesiser</p>
-        <p class="status">Coming soon</p>
-      </header>
-      <section id="winter-gala" aria-labelledby="concert">
-        <p class="eyebrow">Orchestral showcase &nbsp; / &nbsp; 01</p>
-        <div class="heading">
-          <h2 id="concert">Winter Gala</h2>
-          <p class="length">16 pieces &nbsp;·&nbsp; 1 hour</p>
-        </div>
-        <div class="player" id="player">
-          <a class="poster" href="https://www.youtube.com/watch?v=SZnZOH9KpzE" data-start="0" aria-label="Play the full Winter Gala concert on this page with YouTube">
-            <img src="/assets/winter-gala.webp" width="1440" height="810" alt="An Alpine village lit by a Christmas tree beside the river at dusk">
-            <span class="start" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3.2a1.2 1.2 0 0 1 1.8-1l15 8.8a1.2 1.2 0 0 1 0 2l-15 8.8a1.2 1.2 0 0 1-1.8-1z"/></svg></span>
-          </a>
-        </div>
-        <p class="note">Hear Radial Field in sixteen orchestral arrangements of Christmas favourites. In <em>Angels We Have Heard on High</em>, listen for the violins rising above the brass.</p>
-        <div class="actions">
-          <a data-start="2803" href="https://www.youtube.com/watch?v=SZnZOH9KpzE&amp;t=2803s" aria-label="Play the violin passage from 46 minutes 43 seconds">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Hear the violins · 46:43
-          </a>
-          <a href="https://www.youtube.com/watch?v=SZnZOH9KpzE" target="_blank" rel="noopener">Watch on YouTube
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
-          </a>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <span>© 2026 Coughlan Electronic Instruments</span>
-      <a href="https://coughlaninstruments.com/" aria-label="Coughlan Instruments home">coughlaninstruments.com</a>
-    </footer>
-  </div>
-  <script>
-    // Wait for a listener to request playback before making any third-party request.
-    const player = document.getElementById('player');
-    const cue = document.querySelector('.actions [data-start]');
-    function playConcert(event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      const start = Number(event.currentTarget.dataset.start);
-      const frame = document.createElement('iframe');
-      frame.title = 'Winter Gala — Radial Field Orchestral Showcase No. 1 by Quiet Confluence';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = 'https://www.youtube-nocookie.com/embed/SZnZOH9KpzE?autoplay=1&playsinline=1&rel=0&start=' + start;
-      player.replaceChildren(frame);
-      frame.focus({preventScroll: true});
-      if (player.getBoundingClientRect().top < 0) player.scrollIntoView({block: 'center'});
-      cue.dataset.start = start ? '0' : '2803';
-      cue.href = 'https://www.youtube.com/watch?v=SZnZOH9KpzE' + (start ? '' : '&t=2803s');
-      cue.setAttribute('aria-label', start ? 'Play Winter Gala from the beginning' : 'Play the violin passage from 46 minutes 43 seconds');
-      cue.lastChild.textContent = start ? 'Play from the beginning' : 'Hear the violins · 46:43';
-    }
-    for (const link of document.querySelectorAll('[data-start]')) link.addEventListener('click', playConcert);
-  </script>
-</body>
-</html>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7.5 4v16m9-16v16"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M8 5l7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M2 14v-4m4 8V6m4 16V2m4 15V7m4 12V5m4 10V9"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to the instrument</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="Coughlan Electronic Instruments home"><img src="assets/coughlan-symbol-exact-crop.png" alt=""><img src="assets/nameplate.png" alt="Coughlan Electronic Instruments"></a>
+<nav aria-label="Main" id="nav">
+<a href="#instrument">Instrument</a><a href="#sounds">Sounds</a><a href="#films">Films</a><a href="#winter-gala">Winter Gala</a>
+</nav>
+<a href="#audition" class="pill small action" data-invite>Request an audition</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<section class="hero" aria-label="Radial Field">
+<div class="art" aria-hidden="true"><div class="camera"><img src="media/keys.webp" alt="" fetchpriority="high" id="heroShot"></div><div class="light"></div></div>
+<div class="wrap heroWrap">
+<div class="lead">
+<div class="mark"><img src="assets/radial-field-wordmark.png" alt="Radial Field"><img src="assets/radial-field-wordmark.png" alt=""></div>
+<h1>Hold that chord.<br><em>Now lean into it.</em></h1>
+<p>A synthesiser for Mac that lets you shape two sounds with one gesture. Hold the keys, bring out the harmonics, then let them settle.</p>
+<div class="actions"><a href="media/teaser.mp4" data-film="2" class="pill ivory"><svg aria-hidden="true"><use href="#play"/></svg>Watch &amp; listen <span>0:31</span></a><a class="quiet" href="#sounds">Explore sounds</a></div>
+</div>
+<div class="heroEnd"><span class="micro dev"><i></i>Development preview</span>
+<div class="shots"><span id="shotTitle" aria-live="polite">Orb A</span>
+<button class="round" data-direction="-1" aria-label="Previous detail"><svg class="back" aria-hidden="true"><use href="#arr"/></svg></button>
+<button class="round" data-direction="1" aria-label="Next detail"><svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+</div></div>
+</section>
+<section class="touch section" id="gesture">
+<div class="wrap pair">
+<div class="copy">
+<span class="micro tag">The C Orb</span>
+<h2>Hear what happens<br> <em>between the notes.</em></h2>
+<p id="gestureCaption">Hold the centre. Hear the hard edge of the note dissolve into a cloud of sound. Let go to draw it back in.</p>
+<div class="choices" aria-label="Choose a gesture" role="group"><button data-pair="0" aria-pressed="true">The Door Opens</button><button data-pair="1" aria-pressed="false">Flint</button></div>
+<p class="fine" id="gestureNote">Here you’re blending two recordings of the same chord. In Radial Field the C Orb shapes the sound as you play.</p>
+</div>
+<div class="experiment">
+<div class="rings"><div class="circles"></div>
+<button id="hold" aria-label="Tap to preview Bloom or hold to control it." aria-pressed="false"><img src="assets/coughlan-symbol-exact-crop.png" alt=""></button>
+</div>
+<div class="prompt micro" id="hint" role="status">Tap or hold for sound</div>
+<div class="mix"><span>Home</span><input id="blend" aria-label="Blend Home and Bloom recordings" type="range" min="0" max="100" value="0"><span>Bloom</span></div>
+<button class="audioStop" id="mixStop" hidden>Stop sound</button>
+</div>
+</div>
+</section>
+<section class="section instrument" id="instrument">
+<div class="wrap">
+<div class="heading"><div><span class="micro tag">The instrument</span><h2>Two voices. <em>One gesture.</em></h2></div>
+<p>Shape each sound in its own orb. Use the C Orb in the middle to move them together, or change just one while the other holds steady.</p></div>
+<div class="tabs" role="group" aria-label="Instrument views"></div>
+<button class="console" id="inspect" aria-label="Enlarge instrument view"><img loading="lazy" src="media/keys.webp" alt="Radial Field Play view" width="2720" height="1776"><span class="round"><svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+<div class="caption"><p id="detail" aria-live="polite"></p><span class="micro">Mac development build</span></div>
+</div></section>
+<section class="section sounds" id="sounds"><div class="wrap">
+<div class="heading"><div><span class="micro tag">Listening room</span><h2>Seven ways <em>to play.</em></h2></div>
+<p>Follow the cello through a piano trio or pick out the bass beneath a breakbeat. Solo a part, then try the bass, lead, piano or ambient patch on the keys.</p></div>
+<div class="listeningTools"><button id="sequence" class="pill ivory"><svg aria-hidden="true"><use href="#play"/></svg><span>Play all · 2:37</span></button><button class="pill" data-keys="lamp">Play the keys</button></div>
+<div id="takes"></div>
+<div class="caption"><span class="micro"><svg aria-hidden="true"><use href="#audio"/></svg>Radial Field &nbsp; / &nbsp; Stereo</span><span class="fine" id="playerNote" role="status">Seven performances · Matched listening levels</span></div>
+<details class="credits"><summary>About the recordings</summary>
+<p>The Door Opens and Lamp Left On each use one Radial Field patch. The five studio mixes layer performances with effects and dynamics. The solo buttons keep the same place in the music, with levels adjusted for listening.</p>
+<p>Flint adds CEI modelled drums and amp processing. All the sounds in Faultline and Sunward, including the drums, come from Radial Field. Pale Window uses sample-assisted instruments. Last Ascent pairs two synth patches with the sample-assisted CEI Conductor orchestra.</p></details>
+</div></section>
+<section class="section films" id="films"><div class="wrap">
+<span class="micro tag">Performance films</span><h2>Two patches <em>in motion.</em></h2>
+<div class="twins">
+<article><a class="screen" href="media/door.mp4" data-film="0" aria-label="Play The Door Opens"><img loading="lazy" alt="" src="media/door.webp"><span class="round solid"><svg aria-hidden="true"><use href="#play"/></svg></span><small>0:22</small></a>
+<h3>The Door Opens</h3><p>Follow the C Orb as a handful of struck notes spreads into a shimmering chord.</p></article>
+<article><a class="screen" href="media/lamp.mp4" data-film="1" aria-label="Play Lamp Left On"><img loading="lazy" alt="" src="media/lamp.webp"><span class="round solid"><svg aria-hidden="true"><use href="#play"/></svg></span><small>0:23</small></a>
+<h3>Lamp Left On</h3><p>Listen above the warm electric piano. Halfway through, a glassy second voice catches the light.</p></article>
+</div><p class="fine">Both films use the Mac development build. The sound comes straight from Radial Field.</p>
+</div></section>
+<section class="gala" id="winter-gala">
+<div class="wrap"><div class="feature"><span class="micro tag">Quiet Confluence &nbsp; / &nbsp; Orchestral Showcase № 1</span>
+<h2>Winter <em>Gala</em></h2><p>An hour of Christmas music from the Coughlan studio, featuring Radial Field. For a favourite moment, skip ahead to the violins rising over the brass in <em>Angels We Have Heard on High</em>.</p>
+<div class="actions"><a class="pill ivory" href="https://www.youtube.com/watch?v=SZnZOH9KpzE" data-start="0"><svg aria-hidden="true"><use href="#play"/></svg>Full concert <span>1:00:00</span></a>
+<a class="quiet" href="https://www.youtube.com/watch?v=SZnZOH9KpzE&amp;t=2803s" data-start="2803">Hear the violins · 46:43 </a></div>
+</div></div></section>
+<section class="audition section" id="audition">
+<div class="wrap"><span class="micro tag">Early access</span>
+<h2>What would <em>you</em> play?</h2>
+<p>We’re inviting a small group of musicians to try the standalone version of Radial Field on their Macs and help shape the first release.</p>
+<div class="actions"><a href="mailto:hello@coughlaninstruments.com?subject=Radial%20Field%20audition" class="pill ivory" data-invite>Request a private audition </a>
+<a class="quiet" href="mailto:hello@coughlaninstruments.com?subject=Radial%20Field%20purchase%20interest" data-release>Tell me when I can buy it </a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img loading="lazy" src="assets/coughlan-symbol-exact-crop.png" alt=""><img loading="lazy" src="assets/nameplate.png" alt="Coughlan Electronic Instruments"></a><a href="mailto:hello@coughlaninstruments.com">hello@coughlaninstruments.com</a><span>© 2026 Coughlan Electronic Instruments</span><a href="#top">Back to top</a></div></footer>
+<dialog id="keys" aria-labelledby="keyTitle">
+<div class="viewerHead"><h3 id="keyTitle">Play the keys</h3><button class="round close" aria-label="Close keyboard"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div class="keyContent">
+<div class="choices patches" role="group" aria-label="Keyboard sound">
+<button data-map="lamp">Lamp Left On<span>Piano</span></button>
+<button data-map="door">The Door Opens<span>Ambient</span></button>
+<button data-map="wolverine">Wolverine<span>Bass</span></button>
+<button data-map="blades">Blades<span>Lead</span></button>
+</div>
+<div class="tryBar">
+<p id="keyTip" role="status"></p>
+<button id="previewNote" disabled><svg aria-hidden="true"><use href="#play"/></svg><span>Hear it</span></button>
+</div>
+<div class="octaves" role="group" aria-label="Keyboard octave"><button data-octave="0">Lower</button><button data-octave="1">Upper</button></div>
+<div class="keyboard" role="group" aria-label="Keyboard"></div>
+<p class="fine"><span id="howKeys">Press a key or type the letters shown.</span> Each note is a recording from the Mac build and rings for up to five seconds.</p>
+</div></dialog>
+<dialog id="viewer" aria-labelledby="viewerTitle"><div class="viewerHead"><h3 id="viewerTitle"></h3><button class="round close" aria-label="Close viewer"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="media"></div><div class="viewerFoot"></div></dialog>
+<dialog id="invite" aria-labelledby="inviteTitle"><button class="round close" aria-label="Close enquiry"><svg aria-hidden="true"><use href="#close"/></svg></button>
+<span class="micro tag">Radial Field</span><h3 id="inviteTitle">A private audition</h3>
+<form id="request">
+<label for="interest">I’d like to</label>
+<select id="interest"><option value="try">Try the Mac build and share feedback</option><option value="buy">Hear when Radial Field goes on sale</option></select>
+<div id="setup">
+<label for="mac">Your Mac, music software and keyboard</label>
+<input id="mac" maxlength="160" placeholder="e.g. Mac mini M4, Logic Pro, Keystation 49">
+<label for="idea">What would you like to play?</label>
+<textarea id="idea" rows="2" maxlength="250" placeholder="A sound, a song, a live set…"></textarea>
+</div>
+<p class="fine" id="expect"></p>
+<button type="submit" class="pill ivory">Open email draft </button>
+<p class="fine" id="sendInfo" role="status">Review and send in your email app. No details are submitted here.</p>
+<div class="contact"><a href="mailto:hello@coughlaninstruments.com">hello@coughlaninstruments.com</a><button type="button" id="copy">Copy draft</button></div>
+</form>
+</dialog>
+<script src="field.js"></script>
+</body></html>
