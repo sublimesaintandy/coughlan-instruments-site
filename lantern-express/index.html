@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The Lantern Express · Radial Field Listening Room</title>
+<noscript><meta http-equiv="refresh" content="0;url=/?utm_source=youtube&amp;utm_medium=organic_video&amp;utm_campaign=lantern_express&amp;utm_content=quiet_confluence_description#sounds"></noscript>
+<style>body{background:#08090c;color:#faf8f3;margin:0;padding:12vh 8vw;font:1rem/1.6 system-ui,sans-serif}a{color:#eac48b}h1{font:400 clamp(2rem,6vw,4.5rem) Georgia,serif;margin:.3em 0}small{font-size:.875rem;letter-spacing:.1em}</style>
+</head>
+<body>
+<small>COUGHLAN ELECTRONIC INSTRUMENTS</small>
+<h1>The Lantern Express</h1>
+<a id="listen" href="/?utm_source=youtube&amp;utm_medium=organic_video&amp;utm_campaign=lantern_express&amp;utm_content=quiet_confluence_description#sounds">Visit the Radial Field Listening Room</a>
+<script>
+(() => {
+  let sent = false;
+  const go = () => {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering) return;
+    sent = true;
+    document.removeEventListener('visibilitychange', go);
+    const preview = new URLSearchParams(location.search).get('check') === '1';
+    const target = document.getElementById('listen').href;
+    try {
+      if ((preview || !navigator.webdriver) && window.self === window.top &&
+          !/bot|spider|slurp|crawler|headless|unfurl|preview/i.test(navigator.userAgent) &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+        fetch('https://script.google.com/macros/s/AKfycbz6jGxie3ln-CbO7W2rZPwKYSCHNE2YnUcB8qD3QZhp7fcglZTMwYHNOWsiPAiaSwA7kA/exec', {
+          method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, redirect: 'follow',
+          referrerPolicy: 'no-referrer', body: preview ? 'lantern-qa1' : 'lantern-yt1'
+        }).catch(() => {});
+      }
+    } finally { location.replace(target); }
+  };
+  document.addEventListener('visibilitychange', go);
+  document.addEventListener('prerenderingchange', go);
+  go();
+})();
+</script>
+</body></html>
